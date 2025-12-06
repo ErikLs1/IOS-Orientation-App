@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		70DD54D52EE49F3900424352 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 70DD54D42EE49F3900424352 /* WidgetKit.framework */; };
+		70DD54D72EE49F3900424352 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 70DD54D62EE49F3900424352 /* SwiftUI.framework */; };
+		70DD54E42EE49F3A00424352 /* TrackingInfoExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 70DD54D22EE49F3900424352 /* TrackingInfoExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		705E98C12EE483CF002DC701 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,17 +27,69 @@
 			remoteGlobalIDString = 705E98B22EE483CE002DC701;
 			remoteInfo = OrientationApp;
 		};
+		70DD54E22EE49F3A00424352 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 705E98AB2EE483CE002DC701 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 70DD54D12EE49F3900424352;
+			remoteInfo = TrackingInfoExtension;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		70DD54E92EE49F3A00424352 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				70DD54E42EE49F3A00424352 /* TrackingInfoExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		705E98B32EE483CE002DC701 /* OrientationApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OrientationApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		705E98C02EE483CF002DC701 /* OrientationAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OrientationAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		705E98CA2EE483CF002DC701 /* OrientationAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OrientationAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		70DD54D22EE49F3900424352 /* TrackingInfoExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TrackingInfoExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		70DD54D42EE49F3900424352 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		70DD54D62EE49F3900424352 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		70DD54F22EE4A6AA00424352 /* TrackingInfoExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TrackingInfoExtension.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		705E98EA2EE4927E002DC701 /* Exceptions for "OrientationApp" folder in "OrientationApp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 705E98B22EE483CE002DC701 /* OrientationApp */;
+		};
+		70DD54E82EE49F3A00424352 /* Exceptions for "TrackingInfo" folder in "TrackingInfoExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 70DD54D12EE49F3900424352 /* TrackingInfoExtension */;
+		};
+		70DD54EF2EE4A2A000424352 /* Exceptions for "TrackingInfo" folder in "OrientationApp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				TrackingInfoAttributes.swift,
+			);
+			target = 705E98B22EE483CE002DC701 /* OrientationApp */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		705E98B52EE483CE002DC701 /* OrientationApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				705E98EA2EE4927E002DC701 /* Exceptions for "OrientationApp" folder in "OrientationApp" target */,
+			);
 			path = OrientationApp;
 			sourceTree = "<group>";
 		};
@@ -43,6 +101,15 @@
 		705E98CD2EE483CF002DC701 /* OrientationAppUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = OrientationAppUITests;
+			sourceTree = "<group>";
+		};
+		70DD54D82EE49F3900424352 /* TrackingInfo */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				70DD54EF2EE4A2A000424352 /* Exceptions for "TrackingInfo" folder in "OrientationApp" target */,
+				70DD54E82EE49F3A00424352 /* Exceptions for "TrackingInfo" folder in "TrackingInfoExtension" target */,
+			);
+			path = TrackingInfo;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -69,15 +136,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		70DD54CF2EE49F3900424352 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				70DD54D72EE49F3900424352 /* SwiftUI.framework in Frameworks */,
+				70DD54D52EE49F3900424352 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		705E98AA2EE483CE002DC701 = {
 			isa = PBXGroup;
 			children = (
+				70DD54F22EE4A6AA00424352 /* TrackingInfoExtension.entitlements */,
 				705E98B52EE483CE002DC701 /* OrientationApp */,
 				705E98C32EE483CF002DC701 /* OrientationAppTests */,
 				705E98CD2EE483CF002DC701 /* OrientationAppUITests */,
+				70DD54D82EE49F3900424352 /* TrackingInfo */,
+				70DD54D32EE49F3900424352 /* Frameworks */,
 				705E98B42EE483CE002DC701 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,8 +167,18 @@
 				705E98B32EE483CE002DC701 /* OrientationApp.app */,
 				705E98C02EE483CF002DC701 /* OrientationAppTests.xctest */,
 				705E98CA2EE483CF002DC701 /* OrientationAppUITests.xctest */,
+				70DD54D22EE49F3900424352 /* TrackingInfoExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		70DD54D32EE49F3900424352 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				70DD54D42EE49F3900424352 /* WidgetKit.framework */,
+				70DD54D62EE49F3900424352 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -102,10 +191,12 @@
 				705E98AF2EE483CE002DC701 /* Sources */,
 				705E98B02EE483CE002DC701 /* Frameworks */,
 				705E98B12EE483CE002DC701 /* Resources */,
+				70DD54E92EE49F3A00424352 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				70DD54E32EE49F3A00424352 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				705E98B52EE483CE002DC701 /* OrientationApp */,
@@ -163,6 +254,28 @@
 			productReference = 705E98CA2EE483CF002DC701 /* OrientationAppUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		70DD54D12EE49F3900424352 /* TrackingInfoExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 70DD54E52EE49F3A00424352 /* Build configuration list for PBXNativeTarget "TrackingInfoExtension" */;
+			buildPhases = (
+				70DD54CE2EE49F3900424352 /* Sources */,
+				70DD54CF2EE49F3900424352 /* Frameworks */,
+				70DD54D02EE49F3900424352 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				70DD54D82EE49F3900424352 /* TrackingInfo */,
+			);
+			name = TrackingInfoExtension;
+			packageProductDependencies = (
+			);
+			productName = TrackingInfoExtension;
+			productReference = 70DD54D22EE49F3900424352 /* TrackingInfoExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -184,6 +297,9 @@
 						CreatedOnToolsVersion = 26.1.1;
 						TestTargetID = 705E98B22EE483CE002DC701;
 					};
+					70DD54D12EE49F3900424352 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
 				};
 			};
 			buildConfigurationList = 705E98AE2EE483CE002DC701 /* Build configuration list for PBXProject "OrientationApp" */;
@@ -203,6 +319,7 @@
 				705E98B22EE483CE002DC701 /* OrientationApp */,
 				705E98BF2EE483CF002DC701 /* OrientationAppTests */,
 				705E98C92EE483CF002DC701 /* OrientationAppUITests */,
+				70DD54D12EE49F3900424352 /* TrackingInfoExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -223,6 +340,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		705E98C82EE483CF002DC701 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		70DD54D02EE49F3900424352 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -253,6 +377,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		70DD54CE2EE49F3900424352 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -265,6 +396,11 @@
 			isa = PBXTargetDependency;
 			target = 705E98B22EE483CE002DC701 /* OrientationApp */;
 			targetProxy = 705E98CB2EE483CF002DC701 /* PBXContainerItemProxy */;
+		};
+		70DD54E32EE49F3A00424352 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 70DD54D12EE49F3900424352 /* TrackingInfoExtension */;
+			targetProxy = 70DD54E22EE49F3A00424352 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -395,14 +531,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = OrientationApp/OrientationApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 2TUVHRGKXA;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = NSLocationAlwaysAndWhenInUseUsageDescription;
+				INFOPLIST_FILE = OrientationApp/Info.plist;
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Location always";
 				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = NSLocationAlwaysUsageDescription;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = NSLocationWhenInUseUsageDescription;
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -430,14 +570,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = OrientationApp/OrientationApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 2TUVHRGKXA;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = NSLocationAlwaysAndWhenInUseUsageDescription;
+				INFOPLIST_FILE = OrientationApp/Info.plist;
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Location always";
 				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = NSLocationAlwaysUsageDescription;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = NSLocationWhenInUseUsageDescription;
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -544,6 +688,68 @@
 			};
 			name = Release;
 		};
+		70DD54E62EE49F3A00424352 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = TrackingInfoExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2TUVHRGKXA;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TrackingInfo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TrackingInfo;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = co.erlihh.OrientationApp.TrackingInfo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		70DD54E72EE49F3A00424352 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = TrackingInfoExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2TUVHRGKXA;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TrackingInfo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TrackingInfo;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = co.erlihh.OrientationApp.TrackingInfo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -579,6 +785,15 @@
 			buildConfigurations = (
 				705E98DB2EE483CF002DC701 /* Debug */,
 				705E98DC2EE483CF002DC701 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		70DD54E52EE49F3A00424352 /* Build configuration list for PBXNativeTarget "TrackingInfoExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				70DD54E62EE49F3A00424352 /* Debug */,
+				70DD54E72EE49F3A00424352 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
