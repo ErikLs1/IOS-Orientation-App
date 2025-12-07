@@ -11,6 +11,7 @@ import Combine
 enum AppTab: Hashable {
     case home
     case track
+    case activities
     case you
 }
 
