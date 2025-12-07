@@ -8,18 +8,50 @@
 import SwiftUI
 
 struct AppTabsView: View {
+    enum Tab: Hashable { case home, activities, track, you }
+
+    @State private var selectedTab: Tab = .home
+    @State private var lastNonTrackTab: Tab = .home
+    @State private var showTrackSheet = false
+
     var body: some View {
-        TabView {
-            NavigationStack { HomeView().appTopBar() }
+        TabView(selection: $selectedTab) {
+
+            NavigationStack { HomeView() }
                 .tabItem { Label("Home", systemImage: "house.fill") }
+                .tag(Tab.home)
 
-            NavigationStack { TrackView().appTopBar() }
+            NavigationStack { ActivitiesView() }
+                .tabItem { Label("Activities", systemImage: "list.bullet.rectangle") }
+                .tag(Tab.activities)
+
+            // Track “tab” triggers the modal
+            Color.clear
                 .tabItem { Label("Track", systemImage: "location.fill.viewfinder") }
+                .tag(Tab.track)
 
-            NavigationStack { YouView().appTopBar() }
+            NavigationStack { YouView() }
                 .tabItem { Label("You", systemImage: "person.fill") }
+                .tag(Tab.you)
         }
         .tint(Theme.orange)
+        .onChange(of: selectedTab) { newValue in
+            if newValue == .track {
+                showTrackSheet = true
+                selectedTab = lastNonTrackTab
+            } else {
+                lastNonTrackTab = newValue
+            }
+        }
+        .sheet(isPresented: $showTrackSheet) {
+            TrackView {
+                showTrackSheet = false
+            }
+            // makes it feel “full screen” but still slides up from bottom
+            .presentationDetents([.large])
+            .presentationDragIndicator(.hidden)
+            .presentationCornerRadius(0)
+        }
     }
 }
 

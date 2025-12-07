@@ -13,6 +13,7 @@ struct ProfileView: View {
     var body: some View {
         Text("Profile")
             .font(.title)
+            .toolbar(.hidden, for: .tabBar) // ✅ hides bottom nav while on Profile
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
