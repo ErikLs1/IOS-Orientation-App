@@ -8,8 +8,23 @@
 import SwiftUI
 
 struct LoginView: View {
+    @EnvironmentObject private var appState: AppState
+    @EnvironmentObject private var router: Router<AuthRoute>
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack(spacing: 16) {
+            Text("Login")
+
+            Button("Login") {
+                appState.login()
+            }
+
+            Button("Register") {
+                router.navigate(to: .register)
+            }
+        }
+        .font(.title)
+        .padding()
     }
 }
 

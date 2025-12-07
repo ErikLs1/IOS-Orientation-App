@@ -8,8 +8,20 @@
 import SwiftUI
 
 struct AuthFlowView: View {
+    @StateObject private var router = Router<AuthRoute>()
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack(path: $router.path) {
+            LoginView()
+                .environmentObject(router)
+                .navigationDestination(for: AuthRoute.self) { route in
+                    switch route {
+                    case .register:
+                        RegisterView()
+                            .environmentObject(router)
+                    }
+                }
+        }
     }
 }
 

@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct OrientationAppApp: App {
+    @StateObject private var appState = AppState()
+
     var body: some Scene {
         WindowGroup {
             MainView()
+                .environmentObject(appState)
         }
     }
 }

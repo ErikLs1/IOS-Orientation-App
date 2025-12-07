@@ -6,3 +6,19 @@
 //
 
 import Foundation
+import Combine
+
+enum AppTab: Hashable {
+    case home
+    case track
+    case you
+}
+
+@MainActor
+final class AppState: ObservableObject {
+    @Published var isAuthenticated: Bool = false
+    @Published var selectedTab: AppTab = .home
+
+    func login() { isAuthenticated = true }
+    func logout() { isAuthenticated = false }
+}

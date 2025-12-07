@@ -8,8 +8,12 @@
 import SwiftUI
 
 struct ExportGPXView: View {
+    @EnvironmentObject private var router: Router<AppRoute>
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Text("ExportGPX")
+            .font(.largeTitle)
+            .onTapGesture { router.toRoot() }
     }
 }
 

@@ -8,8 +8,15 @@
 import SwiftUI
 
 struct HomeView: View {
+    @EnvironmentObject private var appState: AppState
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack(spacing: 16) {
+            Text("Home")
+            Button("Logout") { appState.logout() }
+        }
+        .font(.title)
+        .padding()
     }
 }
 

@@ -9,7 +9,7 @@ import SwiftUI
 import CoreLocation
 
 // THIS WILL GO TO TRACKING SCREEN
-struct MainView: View {
+struct MainView1: View {
     @StateObject var locationViewModel = LocationViewModel()
     @StateObject var liveActivityViewModel = LiveActivityViewModel()
     
@@ -35,5 +35,5 @@ struct MainView: View {
 }
 
 #Preview {
-    MainView()
+    MainView1()
 }
