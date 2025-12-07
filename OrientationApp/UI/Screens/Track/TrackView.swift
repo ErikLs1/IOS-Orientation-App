@@ -10,28 +10,27 @@ import MapKit
 
 struct TrackView: View {
     @State private var controlsVisible = false
-    @State private var controlsDetent: TrackingControlsSheet.Detent = .expanded
-
-    // UI-only state for now
     @State private var isTracking = false
-
-    // Layout constants to place our button under the built-in Map controls cluster
+    
+    // ✅ timer state lives here (persists when sheet closes)
+    @State private var startDate: Date? = nil
+    @State private var elapsed: TimeInterval = 0
+    @State private var timer: Timer? = nil
+    
     private let mapControlsTopPadding: CGFloat = 16
     private let mapControlsTrailingPadding: CGFloat = 16
     private let mapControlSize: CGFloat = 44
     private let mapControlSpacing: CGFloat = 12
     private let extraGapBelowControls: CGFloat = 8
-
+    
     private var buttonTopOffsetUnderMapControls: CGFloat {
-        // You currently have 3 map controls:
-        // MapCompass(), MapUserLocationButton(), MapPitchToggle()
         let count: CGFloat = 3
         return mapControlsTopPadding
         + (count * mapControlSize)
         + ((count - 1) * mapControlSpacing)
         + extraGapBelowControls
     }
-
+    
     var body: some View {
         ZStack {
             Map()
@@ -43,8 +42,7 @@ struct TrackView: View {
                 .mapControlVisibility(.visible)
                 .mapStyle(.hybrid(elevation: .realistic))
                 .ignoresSafeArea(edges: [.bottom])
-
-            // Tap outside to close
+            
             if controlsVisible {
                 Color.black.opacity(0.18)
                     .ignoresSafeArea()
@@ -55,31 +53,34 @@ struct TrackView: View {
                     }
                     .transition(.opacity)
             }
-
-            // Bottom overlay sheet
+            
             if controlsVisible {
                 TrackingControlsSheet(
-                    detent: $controlsDetent,
                     isTracking: $isTracking,
-                    onStart: { isTracking = true },
-                    onFinish: { isTracking = false },
+                    elapsed: elapsed,                       // ✅ pass elapsed
+                    onStart: {
+                        isTracking = true
+                        startTimerIfNeeded()              // ✅ start in parent
+                    },
+                    onFinish: {
+                        isTracking = false
+                        stopTimer(reset: true)            // ✅ stop in parent
+                    },
                     onAddCheckpoint: { print("Add CP") },
                     onAddWaypoint: { print("Add WP") }
                 )
                 .padding(.horizontal, 16)
-                .padding(.bottom, 84) // keep above tab bar (adjust if needed)
+                .padding(.bottom, 84)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
-
-            // Top-right round button UNDER MapCompass/UserLocation/Pitch
+            
             VStack {
                 HStack {
                     Spacer()
                     Button {
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) {
                             controlsVisible.toggle()
-                            controlsDetent = .expanded
                         }
                     } label: {
                         Image(systemName: controlsVisible ? "xmark" : "slider.horizontal.3")
@@ -91,14 +92,45 @@ struct TrackView: View {
                     }
                     .padding(.trailing, mapControlsTrailingPadding)
                 }
-
                 Spacer()
             }
             .padding(.top, buttonTopOffsetUnderMapControls)
         }
+        .onChange(of: isTracking) { _, newValue in
+            if newValue {
+                startTimerIfNeeded()
+            } else {
+                stopTimer(reset: true)
+            }
+        }
+        .onDisappear {
+            // optional: if you want to keep tracking even if you navigate away, remove this
+            stopTimer(reset: false)
+        }
+    }
+    
+    // MARK: - Timer helpers (parent)
+    
+    private func startTimerIfNeeded() {
+        if startDate == nil { startDate = Date() }
+        
+        timer?.invalidate()
+        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
+            guard let startDate else { return }
+            elapsed = Date().timeIntervalSince(startDate)
+        }
+        if let timer { RunLoop.main.add(timer, forMode: .common) }
+    }
+    
+    private func stopTimer(reset: Bool) {
+        timer?.invalidate()
+        timer = nil
+        if reset {
+            startDate = nil
+            elapsed = 0
+        }
     }
 }
-
 
 #Preview {
     TrackView()

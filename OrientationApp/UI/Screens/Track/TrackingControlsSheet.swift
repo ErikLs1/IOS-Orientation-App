@@ -8,72 +8,56 @@
 import SwiftUI
 
 struct TrackingControlsSheet: View {
-    enum Detent { case compact, expanded }
-
-    @Binding var detent: Detent
     @Binding var isTracking: Bool
-
+    let elapsed: TimeInterval
+    
     let onStart: () -> Void
     let onFinish: () -> Void
     let onAddCheckpoint: () -> Void
     let onAddWaypoint: () -> Void
-
+    
+    @State private var showFinishConfirm = false
+    
     var body: some View {
         VStack(spacing: 14) {
-            // “handle” + expand/collapse
-            Capsule()
-                .fill(.secondary.opacity(0.55))
-                .frame(width: 44, height: 5)
-                .padding(.top, 10)
-                .onTapGesture {
-                    withAnimation(.spring(response: 0.3, dampingFraction: 0.9)) {
-                        detent = (detent == .expanded) ? .compact : .expanded
-                    }
-                }
-
-            if detent == .expanded {
-                Text("Tracking controls")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 4)
+            HStack {
+                Text("Time")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Text(formattedDuration(elapsed))
+                    .font(.system(.headline, design: .monospaced))
             }
-
+            .padding(.horizontal, 4)
+            .padding(.top, 30)
+            
             HStack(spacing: 16) {
                 ControlCircleButton(
                     title: isTracking ? "Finish" : "Start",
                     systemImage: isTracking ? "flag.checkered" : "play.fill",
                     tint: isTracking ? .red : Theme.orange
                 ) {
-                    isTracking ? onFinish() : onStart()
+                    if isTracking {
+                        showFinishConfirm = true
+                    } else {
+                        isTracking = true
+                        onStart()
+                    }
                 }
-
+                
                 ControlCircleButton(
                     title: "Add CP",
                     systemImage: "mappin.and.ellipse",
-                    tint: Theme.orange
-                ) {
-                    onAddCheckpoint()
-                }
-
+                    tint: Theme.orange,
+                    action: onAddCheckpoint
+                )
+                
                 ControlCircleButton(
                     title: "Add WP",
                     systemImage: "mappin.circle.fill",
-                    tint: Theme.orange
-                ) {
-                    onAddWaypoint()
-                }
-            }
-
-            if detent == .expanded {
-                Text("Start/Finish • Checkpoint (CP) • Waypoint (WP)")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 4)
-                    .padding(.bottom, 6)
-            } else {
-                // compact spacer so it still feels like a “sheet”
-                Spacer().frame(height: 6)
+                    tint: Theme.orange,
+                    action: onAddWaypoint
+                )
             }
         }
         .padding(.horizontal, 14)
@@ -83,16 +67,33 @@ struct TrackingControlsSheet: View {
                 .fill(.ultraThinMaterial)
         )
         .shadow(radius: 16, y: 8)
-        .accessibilityElement(children: .contain)
+        .alert("Finish session?", isPresented: $showFinishConfirm) {
+            Button("Yes", role: .destructive) {
+                isTracking = false
+                onFinish()
+            }
+            Button("No", role: .cancel) { }
+        } message: {
+            Text("Are you sure you want to finish the session?")
+        }
+    }
+    
+    private func formattedDuration(_ seconds: TimeInterval) -> String {
+        let total = max(0, Int(seconds.rounded(.down)))
+        let h = total / 3600
+        let m = (total % 3600) / 60
+        let s = total % 60
+        return String(format: "%02d:%02d:%02d", h, m, s)
     }
 }
+
 
 private struct ControlCircleButton: View {
     let title: String
     let systemImage: String
     let tint: Color
     let action: () -> Void
-
+    
     var body: some View {
         Button(action: action) {
             VStack(spacing: 8) {
@@ -101,7 +102,7 @@ private struct ControlCircleButton: View {
                     .foregroundStyle(.white)
                     .frame(width: 54, height: 54)
                     .background(tint, in: Circle())
-
+                
                 Text(title)
                     .font(.caption)
                     .foregroundStyle(.primary)
@@ -117,13 +118,4 @@ private struct ControlCircleButton: View {
 }
 
 #Preview {
-    TrackingControlsSheet(
-        detent: .constant(.expanded),
-        isTracking: .constant(false),
-        onStart: {},
-        onFinish: {},
-        onAddCheckpoint: {},
-        onAddWaypoint: {}
-    )
-    .padding()
 }
