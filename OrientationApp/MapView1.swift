@@ -7,18 +7,26 @@
 
 import SwiftUI
 import MapKit
+import CoreLocation
 
 struct MapView: View {
-    var track: [CLLocation] // view parameter
-    
+    var track: [CLLocation]
+    var markers: [CLLocation] = []
+
     var body: some View {
         Map {
+            // Track polyline
             if track.count > 1 {
-                MapPolyline(coordinates: track.map{$0.coordinate})
-                    .stroke(Color.orange, lineWidth: 4)
+                MapPolyline(coordinates: track.map { $0.coordinate })
+                    .stroke(Theme.orange, lineWidth: 4)
+            }
+
+            // Markers
+            ForEach(Array(markers.enumerated()), id: \.offset) { idx, loc in
+                Marker("CP \(idx + 1)", systemImage: "mappin.and.ellipse", coordinate: loc.coordinate)
             }
         }
-        .mapControls{
+        .mapControls {
             MapCompass()
             MapScaleView()
             MapUserLocationButton()
@@ -30,5 +38,5 @@ struct MapView: View {
 }
 
 #Preview {
-    MapView(track: [])
+    MapView(track: [], markers: [])
 }

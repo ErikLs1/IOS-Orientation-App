@@ -13,9 +13,9 @@ struct OrientationAppApp: App {
 
     var body: some Scene {
         WindowGroup {
-//            MainView1()
-            MainView()
-                .environmentObject(appState)
+            MainView1()
+//            MainView()
+//                .environmentObject(appState)
         }
     }
 }
