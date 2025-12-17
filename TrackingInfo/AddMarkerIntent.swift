@@ -10,7 +10,10 @@ import Foundation
 
 struct AddMarkerIntent: LiveActivityIntent {
     static var title: LocalizedStringResource = "Add Marker"
-    static var description = IntentDescription("Adds a marker at the current location")
+    
+    
+    static var openAppWhenRun: Bool = false
+    static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
     func perform() async throws -> some IntentResult {
 

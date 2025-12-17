@@ -6,14 +6,12 @@
 //
 
 import ActivityKit
+import Foundation
 
-// It is visible in other target project so here we putt all the necessary info that ;ater is used in the activity
+// Data contract between "MAIN APP (APP TARGET THAT HOLDS THE REAL DATA)" and "LIVE ACTIVITY UI (WIDGET EXTENSION TARGET does not run app logic constantly btu only receives snapshot state)"
 struct TrackingInfoAttributes: ActivityAttributes {
     public struct ContentState: Codable, Hashable {
-        // Dynamic stateful properties about your activity go here!
-        var distance: Double
+        var startDate: Date
     }
-
-    // Fixed non-changing properties about your activity go here!
-    var distanceLabel: String
 }
+

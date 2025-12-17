@@ -9,7 +9,7 @@ import SwiftUI
 import MapKit
 
 // MARK: - Model + Mock data (UI-only)
-
+// TODO: REFACTOR LATER
 struct ActivitySession: Identifiable, Hashable {
     let id: UUID
     var name: String

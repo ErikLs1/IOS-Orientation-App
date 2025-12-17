@@ -49,11 +49,13 @@ struct TrackingView: View {
                         liveActivityViewModel.startActivity()
                     }
                     .buttonStyle(.borderedProminent)
+                    .disabled(liveActivityViewModel.currentActivity != nil)
 
                     Button("Stop") {
-                        liveActivityViewModel.endActivity(dismissTimeInterval: 10.0)
+                        liveActivityViewModel.endActivity()
                     }
                     .buttonStyle(.bordered)
+                    .disabled(liveActivityViewModel.currentActivity == nil)
                 }
                 .padding(.horizontal, 16)
 
@@ -65,12 +67,9 @@ struct TrackingView: View {
             // Start location updates if already authorized; keep Live Activity updates hooked
             if locationViewModel.authorizationStatus == .authorizedAlways ||
                locationViewModel.authorizationStatus == .authorizedWhenInUse {
-                // startLocationUpdates is private; authorization change will trigger it,
-                // so just ensure authorization is requested if needed.
             } else {
                 locationViewModel.requestPermission()
             }
-            locationViewModel.locationDataUpdateCallback = liveActivityViewModel.updateActivity
         }
     }
 }

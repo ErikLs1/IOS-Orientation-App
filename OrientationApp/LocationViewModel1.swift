@@ -46,7 +46,7 @@ class LocationViewModel : NSObject, ObservableObject, CLLocationManagerDelegate
                 guard let observer = observer else { return }
                 let viewModel = Unmanaged<LocationViewModel>.fromOpaque(observer).takeUnretainedValue()
                 DispatchQueue.main.async {
-                    viewModel.addMarker()
+                    viewModel.addMarker(force: true)
                 }
             },
             notificationName.rawValue,
@@ -108,11 +108,11 @@ class LocationViewModel : NSObject, ObservableObject, CLLocationManagerDelegate
 
     /// Adds a checkpoint/marker at the user's current location (lastLocation).
     /// If no location is available yet, this is a no-op.
-    func addMarker() {
+    func addMarker(force: Bool = false) {
         guard let current = lastLocation else {
             return
         }
-        if let last = markers.last {
+        if !force, let last = markers.last {
             let sameCoord = last.coordinate.latitude == current.coordinate.latitude &&
                             last.coordinate.longitude == current.coordinate.longitude
             let sameTime = abs(last.timestamp.timeIntervalSince1970 - current.timestamp.timeIntervalSince1970) < 0.5
