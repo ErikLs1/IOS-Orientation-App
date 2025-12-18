@@ -19,7 +19,12 @@ struct TrackView: View {
     @State private var position:MapCameraPosition = .automatic
     @State private var didInitialFocus = false
     
-    @StateObject private var userLocationProvider = UserLocationManager()
+    @StateObject private var userLocationManager = UserLocationManager()
+    
+    @State private var showSessionSetup = false
+    @State private var draftSessionName = ""
+    @State private var draftActivity: ActivityType = .orienteering
+
     
     private let mapControlsTopPadding: CGFloat = 16
     private let mapControlsTrailingPadding: CGFloat = 16
@@ -46,16 +51,29 @@ struct TrackView: View {
             TrackingActionOverlay(
                 isTracking: isTracking,
                 elapsed: elapsed,
-                onStartTapped: { isTracking = true },
+                onStartTapped: { showSessionSetup = true },
                 onFinishConfirmed: { isTracking = false },
                 onAddCheckpoint: { print("Add CP") },
                 onAddWaypoint: { print("Add WP") }
             )
         }
-        .onAppear {
-            userLocationProvider.requestPermission()
+        .sheet(isPresented: $showSessionSetup) {
+            SessionSetupSheet(
+                sessionName: $draftSessionName,
+                activity: $draftActivity,
+                onCancel: { showSessionSetup = false },
+                onStart: {
+                    showSessionSetup = false
+                    isTracking = true
+                    // UI-only: you now have draftSessionName + draftActivity available
+                    // (hook up logic later if you want)
+                }
+            )
         }
-        .onChange(of: userLocationProvider.lastLocation) { _, newLoc in
+        .onAppear {
+            userLocationManager.requestWhenInUsePermission()
+        }
+        .onChange(of: userLocationManager.lastLocation) { _, newLoc in
             guard !didInitialFocus, let newLoc else { return }
             didInitialFocus = true
             

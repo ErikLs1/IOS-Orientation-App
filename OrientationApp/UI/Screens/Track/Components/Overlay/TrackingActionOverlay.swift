@@ -85,3 +85,159 @@ struct TrackingActionOverlay: View {
         return String(format: "%02d:%02d:%02d", h, m, s)
     }
 }
+
+enum ActivityType: String, CaseIterable, Identifiable {
+    case orienteering
+    case running
+    case walking
+    case cycling
+    case hiking
+
+    var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .orienteering: return "Orienteering"
+        case .running:      return "Running"
+        case .walking:      return "Walking"
+        case .cycling:      return "Cycling"
+        case .hiking:       return "Hiking"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .orienteering: return "map"
+        case .running:      return "figure.run"
+        case .walking:      return "figure.walk"
+        case .cycling:      return "bicycle"
+        case .hiking:       return "figure.hiking"
+        }
+    }
+}
+
+
+struct SessionSetupSheet: View {
+    @Binding var sessionName: String
+    @Binding var activity: ActivityType
+
+    let onCancel: () -> Void
+    let onStart: () -> Void
+
+    @FocusState private var nameFocused: Bool
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Capsule()
+                .fill(.secondary.opacity(0.35))
+                .frame(width: 44, height: 5)
+                .padding(.top, 8)
+
+            HStack {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("New Session")
+                        .font(.title3.weight(.semibold))
+                    Text("Name it and choose an activity.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+            }
+
+            // Session name
+            HStack(spacing: 12) {
+                Image(systemName: "pencil.line")
+                    .foregroundStyle(.secondary)
+                    .frame(width: 22)
+
+                TextField("Session name", text: $sessionName)
+                    .textInputAutocapitalization(.words)
+                    .autocorrectionDisabled()
+                    .submitLabel(.done)
+                    .focused($nameFocused)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .background(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(.thinMaterial)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .stroke(.white.opacity(0.18), lineWidth: 1)
+                    )
+            )
+
+            // Activity dropdown (text only when closed)
+            HStack(spacing: 12) {
+                Image(systemName: activity.icon)
+                    .foregroundStyle(.secondary)
+                    .frame(width: 22)
+
+                Menu {
+                    ForEach(ActivityType.allCases) { type in
+                        Button {
+                            withAnimation(.snappy) { activity = type }
+                        } label: {
+                            HStack {
+                                Label(type.title, systemImage: type.icon) // icon only in menu
+                                Spacer()
+                                if type == activity {
+                                    Image(systemName: "checkmark")
+                                }
+                            }
+                        }
+                    }
+                } label: {
+                    HStack {
+                        Text(activity.title)            // <- text only when closed
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                    }
+                    .contentShape(Rectangle())
+                }
+
+                // (Optional) Makes the tap target feel nicer
+                .buttonStyle(.plain)
+
+                Spacer()
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .background(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(.thinMaterial)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .stroke(.white.opacity(0.18), lineWidth: 1)
+                    )
+            )
+
+
+            // Actions
+            HStack(spacing: 12) {
+                Button("Cancel", action: onCancel)
+                    .buttonStyle(.bordered)
+
+                Button {
+                    onStart()
+                } label: {
+                    Label("Start", systemImage: "play.fill")
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(sessionName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+            .padding(.top, 4)
+
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 16)
+        .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { nameFocused = true } }
+        .presentationDetents([.height(320)])
+        .presentationDragIndicator(.visible)
+    }
+}
+
