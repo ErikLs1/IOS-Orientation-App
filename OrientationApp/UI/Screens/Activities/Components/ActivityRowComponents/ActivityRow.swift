@@ -17,12 +17,11 @@ struct ActivityRow: View {
                     .font(.headline)
                     .lineLimit(1)
                     .truncationMode(.tail)
-                    .layoutPriority(1) // ✅ title gets space first, badge stays compact
+                    .layoutPriority(1)
                 
                 ActivitySyncBadge(state: session.syncState)
                     .layoutPriority(0)
             }
-            //            .padding(.vertical, 6)
             
             Text(session.recordedAt.formatted(date: .abbreviated, time: .shortened))
                 .font(.subheadline)
@@ -49,33 +48,6 @@ struct ActivityRow: View {
         let sec = s % 60
         return h > 0 ? String(format: "%d:%02d:%02d", h, m, sec) : String(format: "%d:%02d", m, sec)
     }
-}
-
-private struct ActivitySyncBadge: View {
-    let state: SyncState
-    
-    var body: some View {
-        Group {
-            switch state {
-            case .notSynced:
-                Label("Not synced", systemImage: "icloud.slash")
-            case .syncing:
-                HStack(spacing: 6) {
-                    ProgressView().controlSize(.small)
-                    Text("Syncing")
-                }
-            case .synced:
-                Label("Synced", systemImage: "checkmark.icloud")
-            case .failed:
-                Label("Failed", systemImage: "exclamationmark.icloud")
-            }
-        }
-        .font(.caption2)
-        .lineLimit(1)
-        .foregroundStyle(.secondary)
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .background(.thinMaterial, in: Capsule())    }
 }
 
 #Preview {
