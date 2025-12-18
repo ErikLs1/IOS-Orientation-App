@@ -16,6 +16,11 @@ struct TrackView: View {
     @State private var elapsed: TimeInterval = 0
     @State private var timer: Timer? = nil
     
+    @State private var position:MapCameraPosition = .automatic
+    @State private var didInitialFocus = false
+    
+    @StateObject private var userLocationProvider = UserLocationManager()
+    
     private let mapControlsTopPadding: CGFloat = 16
     private let mapControlsTrailingPadding: CGFloat = 16
     private let mapControlSize: CGFloat = 44
@@ -31,38 +36,12 @@ struct TrackView: View {
     }
     
     var body: some View {
-        ZStack {
-            Map()
-                .mapControls {
-                    MapCompass()
-                    MapUserLocationButton()
-                    MapPitchToggle()
-                }
-                .mapControlVisibility(.visible)
-                .mapStyle(.hybrid(elevation: .realistic))
-                .ignoresSafeArea(edges: [.bottom])
-
-            VStack {
-                HStack {
-                    Spacer()
-                    Button {
-                        withAnimation(TrackingOverlayAnimation.animation) {
-                            overlayVisible.toggle()
-                        }
-                    } label: {
-                        Image(systemName: overlayVisible ? "xmark" : "slider.horizontal.3")
-                            .font(.system(size: 18, weight: .semibold))
-                            .foregroundStyle(.primary)
-                            .frame(width: 44, height: 44)
-                            .background(.ultraThinMaterial, in: Circle())
-                            .shadow(radius: 10, y: 6)
-                    }
-                    .padding(.trailing, mapControlsTopPadding)
-                }
-                Spacer()
-            }
-            .padding(.top, buttonTopOffsetUnderMapControls)
-        }
+        TrackMapView(
+            overlayVisible: $overlayVisible,
+            position: $position,
+            topOffset: buttonTopOffsetUnderMapControls,
+            trailingPadding: mapControlsTrailingPadding
+        )
         .trackingOverlay(isPresented: $overlayVisible) {
             TrackingActionOverlay(
                 isTracking: isTracking,
@@ -73,16 +52,26 @@ struct TrackView: View {
                 onAddWaypoint: { print("Add WP") }
             )
         }
-        .onChange(of: isTracking) { _, newValue in
-            if newValue { startTimerIfNeeded() }
-            else { stopTimer(reset: true) }
+        .onAppear {
+            userLocationProvider.requestPermission()
+        }
+        .onChange(of: userLocationProvider.lastLocation) { _, newLoc in
+            guard !didInitialFocus, let newLoc else { return }
+            didInitialFocus = true
+            
+            withAnimation {
+                position = .region(MKCoordinateRegion(
+                    center: newLoc.coordinate,
+                    span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+                ))
+            }
         }
         .onDisappear { stopTimer(reset: false) }
     }
-
+    
     private func startTimerIfNeeded() {
         if startDate == nil { startDate = Date() }
-
+        
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
             guard let startDate else { return }
@@ -90,7 +79,7 @@ struct TrackView: View {
         }
         if let timer { RunLoop.main.add(timer, forMode: .common) }
     }
-
+    
     private func stopTimer(reset: Bool) {
         timer?.invalidate()
         timer = nil
