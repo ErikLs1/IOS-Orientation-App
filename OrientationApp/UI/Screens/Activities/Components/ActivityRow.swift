@@ -9,29 +9,38 @@ import SwiftUI
 
 struct ActivityRow: View {
     let session: ActivitySession
-
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(session.name)
-                .font(.headline)
-
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(session.name)
+                    .font(.headline)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .layoutPriority(1) // ✅ title gets space first, badge stays compact
+                
+                ActivitySyncBadge(state: session.syncState)
+                    .layoutPriority(0)
+            }
+            //            .padding(.vertical, 6)
+            
             Text(session.recordedAt.formatted(date: .abbreviated, time: .shortened))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-
+            
             Text("\(formatMeters(session.distanceMeters)) • \(formatDuration(session.duration))")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
         .padding(.vertical, 6)
     }
-
+    
     // TODO: MOVE TO UTILS
     private func formatMeters(_ m: Double) -> String {
         if m >= 1000 { return String(format: "%.2f km", m / 1000.0) }
         return "\(Int(m)) m"
     }
-
+    
     // TODO: MOVE TO UTILS
     private func formatDuration(_ t: TimeInterval) -> String {
         let s = Int(t)
@@ -42,6 +51,33 @@ struct ActivityRow: View {
     }
 }
 
+private struct ActivitySyncBadge: View {
+    let state: SyncState
+    
+    var body: some View {
+        Group {
+            switch state {
+            case .notSynced:
+                Label("Not synced", systemImage: "icloud.slash")
+            case .syncing:
+                HStack(spacing: 6) {
+                    ProgressView().controlSize(.small)
+                    Text("Syncing")
+                }
+            case .synced:
+                Label("Synced", systemImage: "checkmark.icloud")
+            case .failed:
+                Label("Failed", systemImage: "exclamationmark.icloud")
+            }
+        }
+        .font(.caption2)
+        .lineLimit(1)
+        .foregroundStyle(.secondary)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .background(.thinMaterial, in: Capsule())    }
+}
+
 #Preview {
-//    ActivityRow()
+    //    ActivityRow()
 }

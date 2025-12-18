@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ActivityRowMenu: View {
+    let syncState: SyncState
     let onEdit: () -> Void
     let onSync: () -> Void
     let onDelete: () -> Void
@@ -16,7 +17,10 @@ struct ActivityRowMenu: View {
     var body: some View {
         Menu {
             Button("Edit", systemImage: "pencil", action: onEdit)
-            Button("Sync", systemImage: "arrow.triangle.2.circlepath", action: onSync)
+            Button(syncState == .syncing ? "Syncing…" : "Sync",
+                   systemImage: "arrow.triangle.2.circlepath",
+                   action: onSync)
+            .disabled(syncState == .syncing)
             Button("Export GPX", systemImage: "square.and.arrow.up", action: onExport)
             Divider()
             Button("Delete", systemImage: "trash", role: .destructive, action: onDelete)
@@ -31,5 +35,5 @@ struct ActivityRowMenu: View {
 }
 
 #Preview {
-//    ActivityRowMenu()
+    //    ActivityRowMenu()
 }
