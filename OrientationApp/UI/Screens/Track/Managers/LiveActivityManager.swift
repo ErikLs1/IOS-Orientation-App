@@ -22,19 +22,23 @@ final class LiveActivityManager: ObservableObject {
         AppLog.liveActivity.info("restoreExistingActivity() called")
         if let existing = Activity<TrackingInfoAttributes>.activities.first {
             currentActivity = existing
+            isRunning = true
         } else {
             currentActivity = nil
+            isRunning = false
         }
     }
     
     func startActivity(initialStartTime: Date = .now) {
         AppLog.liveActivity.info("startActivity() called")
         let authInfo = ActivityAuthorizationInfo()
+        
         guard authInfo.areActivitiesEnabled else { return }
         
         // Prevent starting twice
         if let existing = Activity<TrackingInfoAttributes>.activities.first {
             currentActivity = existing
+            isRunning = true
             return
         }
         
@@ -47,13 +51,14 @@ final class LiveActivityManager: ObservableObject {
                 content: .init(state: initialState, staleDate: nil)
             )
             
-            self.currentActivity = activity
+            currentActivity = activity
+            isRunning = true
         } catch {
-            print("Failed to start live activity:", error)
+            AppLog.liveActivity.error("Failed to start live activity: \(error.localizedDescription)")
         }
     }
     
-    func updateActivity() {
+    func updateActivity() async {
        // TODO: IMPLEMENT LATER IF NEEDED
         AppLog.liveActivity.info("updateActivity() called")
     }
@@ -64,16 +69,15 @@ final class LiveActivityManager: ObservableObject {
             guard let activity = currentActivity else { return }
             
             let startTime = activity.content.state.startDate
-            let finalState = TrackingInfoAttributes.ContentState(
-                startDate: startTime,
-            )
+            let finalState = TrackingInfoAttributes.ContentState(startDate: startTime)
             
             await activity.end(
                 ActivityContent(state: finalState, staleDate: nil),
                 dismissalPolicy: .immediate
             )
             
-            self.currentActivity = nil
+            currentActivity = nil
+            isRunning = false
         }
     }
 }

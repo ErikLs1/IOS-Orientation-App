@@ -13,15 +13,15 @@ struct TrackView: View {
     @State private var overlayVisible = false
     @State private var didInitialFocus = false
     
-    @StateObject private var userLocationManager = UserLocationManager()
-    @StateObject private var trackingSessionManager = TrackingSessionManager()
-    @StateObject private var mapStateManager = MapStateManager()
-    
-    
     @State private var showSessionSetup = false
     @State private var draftSessionName = ""
     @State private var draftActivity: ActivityType = .orienteering
     
+    
+    @StateObject private var userLocationManager = UserLocationManager()
+    @StateObject private var trackingSessionManager = TrackingSessionManager()
+    @StateObject private var mapStateManager = MapStateManager()
+    @StateObject private var liveActivityManager = LiveActivityManager()
     
     private let mapControlsTopPadding: CGFloat = 16
     private let mapControlsTrailingPadding: CGFloat = 16
@@ -52,7 +52,10 @@ struct TrackView: View {
                 isTracking: trackingSessionManager.isTracking,
                 elapsed: trackingSessionManager.elapsed,
                 onStartTapped: { showSessionSetup = true },
-                onFinishConfirmed: { trackingSessionManager.finishSession() },
+                onFinishConfirmed: {
+                    trackingSessionManager.finishSession()
+                    liveActivityManager.endActivity()
+                },
                 onAddCheckpoint: {
                     if let loc = userLocationManager.lastLocation {
                         trackingSessionManager.addCheckpoint(loc)
@@ -78,12 +81,27 @@ struct TrackView: View {
                     if let loc = userLocationManager.lastLocation {
                         trackingSessionManager.addLocationPoint(loc)
                     }
+                    
+                    // Start live activity
+                    liveActivityManager.startActivity(initialStartTime: .now)
                 }
             )
         }
         .onAppear {
             userLocationManager.requestWhenInUsePermission()
             userLocationManager.startLocationUpdates()
+            
+            // When Live Activity button is tapped -> add a checkpoint (for now)
+            trackingSessionManager.onMarkerRequestedFromLiveActivity = {
+                if let loc = userLocationManager.lastLocation {
+                    trackingSessionManager.addCheckpoint(loc)
+                } else {
+                    AppLog.tracking.info("marker intent ignored -> no location yet")
+                }
+            }
+
+            trackingSessionManager.startListeningForLiveActivityMarkerIntent()
+            
         }
         .onChange(of: userLocationManager.lastLocation) { _, loc in
             guard let loc else { return }
