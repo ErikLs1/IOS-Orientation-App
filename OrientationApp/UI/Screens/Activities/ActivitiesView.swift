@@ -7,6 +7,7 @@
 
 import SwiftUI
 import MapKit
+import OSLog
 
 enum SyncState: String, Hashable {
     case notSynced
@@ -80,7 +81,7 @@ enum MockActivities {
 // MARK: - Activities screen
 
 struct ActivitiesView: View {
-    @State private var sessions: [ActivitySession] = MockActivities.sessions
+    @StateObject private var activityManager = ActivityManager(loadMock: true)
     
     @State private var selectedSession: ActivitySession?
     
@@ -95,21 +96,23 @@ struct ActivitiesView: View {
     
     var body: some View {
         List {
-            ForEach(sessions) { session in
+            ForEach(activityManager.sessions) { session in
                 HStack(spacing: 12) {
-
+                    
                     ActivityRow(session: session)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .layoutPriority(1)
-
+                    
                     ActivityRowMenu(
                         syncState: session.syncState,
                         onEdit: { beginEdit(session) },
-                        onSync: { sync(session) },
+                        onSync: {
+                            Task { await activityManager.syncSession(id: session.id) }
+                        },
                         onDelete: { deleteCandidate = session },
                         onExport: { exportGpx(session) }
                     )
-
+                    
                     Button {
                         selectedSession = session
                     } label: {
@@ -130,33 +133,23 @@ struct ActivitiesView: View {
         }
         
         .editActivitySheet(model: $editModel) { sessionId, newName in
-            renameSession(sessionId: sessionId, newName: newName)
+            activityManager.renameSession(id: sessionId, newName: newName)
         }
-        
+
         .deleteActivityAlert(candidate: $deleteCandidate) { session in
-            sessions.removeAll { $0.id == session.id }
+            activityManager.deleteSession(id: session.id)
         }
         
         .sharedActivitySheet(model: $shareModel)
+        
+        .onAppear {
+            activityManager.loadSessions() // stub for now
+        }
     }
     
     // MARK: - Actions
-    
     private func beginEdit(_ session: ActivitySession) {
         editModel = .init(sessionId: session.id, initialName: session.name)
-    }
-    
-    private func sync(_ session: ActivitySession) {
-        // TODO: implement later
-        print("Sync session \(session.id)")
-    }
-    
-    private func renameSession(sessionId: UUID, newName: String) {
-        let cleaned = newName.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !cleaned.isEmpty else { return }
-        if let idx = sessions.firstIndex(where: { $0.id == sessionId }) {
-            sessions[idx].name = cleaned
-        }
     }
     
     private func exportGpx(_ session: ActivitySession) {

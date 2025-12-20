@@ -99,3 +99,4 @@ final class UserLocationManager: NSObject, ObservableObject, CLLocationManagerDe
         AppLog.location.error("didFailWithError: \(error.localizedDescription)")
     }
 }
+
