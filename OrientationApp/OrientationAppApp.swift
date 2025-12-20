@@ -6,16 +6,21 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct OrientationAppApp: App {
     @StateObject private var appState = AppState()
 
+    init() {
+        SwiftDataContext.seedIfNeeded()
+    }
+    
     var body: some Scene {
         WindowGroup {
-//            MainView1()
             MainView()
                 .environmentObject(appState)
         }
+        .modelContainer(SwiftDataContext.container)
     }
 }

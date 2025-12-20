@@ -16,5 +16,6 @@ enum AppLog {
     static let tracking = Logger(subsystem: subsystem, category: "Tracking")
     static let map = Logger(subsystem: subsystem, category: "Map")
     static let liveActivity = Logger(subsystem: subsystem, category: "LiveActivity")
+    static let swiftData = Logger(subsystem: subsystem, category: "SwiftData")
 }
 

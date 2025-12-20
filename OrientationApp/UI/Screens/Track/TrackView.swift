@@ -12,12 +12,8 @@ import MapKit
 struct TrackView: View {
     @State private var overlayVisible = false
     @State private var didInitialFocus = false
-    
     @State private var showSessionSetup = false
-    @State private var draftSessionName = ""
-    @State private var draftActivity: ActivityType = .orienteering
-    
-    
+
     @StateObject private var userLocationManager = UserLocationManager()
     @StateObject private var trackingSessionManager = TrackingSessionManager()
     @StateObject private var mapStateManager = MapStateManager()
@@ -70,12 +66,10 @@ struct TrackView: View {
         }
         .sheet(isPresented: $showSessionSetup) {
             SessionSetupSheet(
-                sessionName: $draftSessionName,
-                activity: $draftActivity,
                 onCancel: { showSessionSetup = false },
-                onStart: {
+                onStart: { name, sessionTypeId in
                     showSessionSetup = false
-                    trackingSessionManager.startSession(name: draftSessionName)
+                    trackingSessionManager.startSession(name: name)
                     
                     // seed first point if you already have location
                     if let loc = userLocationManager.lastLocation {
