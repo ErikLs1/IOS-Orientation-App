@@ -87,7 +87,6 @@ final class UserLocationManager: NSObject, ObservableObject, CLLocationManagerDe
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let newest = locations.last else { return }
         lastLocation = newest
-        print("📍 didUpdateLocations:", newest.coordinate.latitude, newest.coordinate.longitude, "acc:", newest.horizontalAccuracy)
     }
     
     func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {

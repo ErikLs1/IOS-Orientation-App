@@ -12,6 +12,10 @@ struct TrackMapView: View {
     @Binding var overlayVisible: Bool
     @Binding var position: MapCameraPosition
     
+    let trail: [CLLocationCoordinate2D]
+    let checkpoints: [CLLocationCoordinate2D]
+    let waypoints: [CLLocationCoordinate2D]
+    
     let topOffset: CGFloat
     let trailingPadding: CGFloat
     
@@ -19,6 +23,21 @@ struct TrackMapView: View {
         ZStack {
             Map(position: $position){
                 UserAnnotation() // shows user on the map
+                // ✅ Orange trail
+                if trail.count > 1 {
+                    MapPolyline(coordinates: trail)
+                        .stroke(Theme.orange, lineWidth: 4)
+                }
+                
+                // ✅ CP markers
+                ForEach(Array(checkpoints.enumerated()), id: \.offset) { idx, cp in
+                    Marker("CP \(idx + 1)", systemImage: "flag.fill", coordinate: cp)
+                }
+                
+                // ✅ WP markers (since you keep all of them)
+                ForEach(Array(waypoints.enumerated()), id: \.offset) { idx, wp in
+                    Marker("WP \(idx + 1)", systemImage: "mappin.circle.fill", coordinate: wp)
+                }
             }
             .mapControls {
                 MapCompass()

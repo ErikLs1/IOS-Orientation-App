@@ -6,25 +6,22 @@
 //
 
 import SwiftUI
+import OSLog
 import MapKit
 
 struct TrackView: View {
     @State private var overlayVisible = false
-    @State private var isTracking = false
-    
-    @State private var startDate: Date? = nil
-    @State private var elapsed: TimeInterval = 0
-    @State private var timer: Timer? = nil
-    
-    @State private var position:MapCameraPosition = .automatic
     @State private var didInitialFocus = false
     
     @StateObject private var userLocationManager = UserLocationManager()
+    @StateObject private var trackingSessionManager = TrackingSessionManager()
+    @StateObject private var mapStateManager = MapStateManager()
+    
     
     @State private var showSessionSetup = false
     @State private var draftSessionName = ""
     @State private var draftActivity: ActivityType = .orienteering
-
+    
     
     private let mapControlsTopPadding: CGFloat = 16
     private let mapControlsTrailingPadding: CGFloat = 16
@@ -43,18 +40,29 @@ struct TrackView: View {
     var body: some View {
         TrackMapView(
             overlayVisible: $overlayVisible,
-            position: $position,
+            position: $mapStateManager.position,
+            trail: trackingSessionManager.track.map(\.coordinate),
+            checkpoints: trackingSessionManager.checkpoints.map(\.coordinate),
+            waypoints: trackingSessionManager.waypoints.map(\.coordinate),
             topOffset: buttonTopOffsetUnderMapControls,
             trailingPadding: mapControlsTrailingPadding
         )
         .trackingOverlay(isPresented: $overlayVisible) {
             TrackingActionOverlay(
-                isTracking: isTracking,
-                elapsed: elapsed,
+                isTracking: trackingSessionManager.isTracking,
+                elapsed: trackingSessionManager.elapsed,
                 onStartTapped: { showSessionSetup = true },
-                onFinishConfirmed: { isTracking = false },
-                onAddCheckpoint: { print("Add CP") },
-                onAddWaypoint: { print("Add WP") }
+                onFinishConfirmed: { trackingSessionManager.finishSession() },
+                onAddCheckpoint: {
+                    if let loc = userLocationManager.lastLocation {
+                        trackingSessionManager.addCheckpoint(loc)
+                    }
+                },
+                onAddWaypoint: {
+                    if let loc = userLocationManager.lastLocation {
+                        trackingSessionManager.addWaypoint(loc)
+                    }
+                }
             )
         }
         .sheet(isPresented: $showSessionSetup) {
@@ -64,46 +72,28 @@ struct TrackView: View {
                 onCancel: { showSessionSetup = false },
                 onStart: {
                     showSessionSetup = false
-                    isTracking = true
-                    // UI-only: you now have draftSessionName + draftActivity available
-                    // (hook up logic later if you want)
+                    trackingSessionManager.startSession(name: draftSessionName)
+                    
+                    // seed first point if you already have location
+                    if let loc = userLocationManager.lastLocation {
+                        trackingSessionManager.addLocationPoint(loc)
+                    }
                 }
             )
         }
         .onAppear {
             userLocationManager.requestWhenInUsePermission()
+            userLocationManager.startLocationUpdates()
         }
-        .onChange(of: userLocationManager.lastLocation) { _, newLoc in
-            guard !didInitialFocus, let newLoc else { return }
-            didInitialFocus = true
-            
-            withAnimation {
-                position = .region(MKCoordinateRegion(
-                    center: newLoc.coordinate,
-                    span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
-                ))
+        .onReceive(userLocationManager.$lastLocation) { loc in
+            guard let loc else { return }
+
+            if !didInitialFocus {
+                didInitialFocus = true
+                mapStateManager.recenterOnUser(using: loc) 
             }
-        }
-        .onDisappear { stopTimer(reset: false) }
-    }
-    
-    private func startTimerIfNeeded() {
-        if startDate == nil { startDate = Date() }
-        
-        timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
-            guard let startDate else { return }
-            elapsed = Date().timeIntervalSince(startDate)
-        }
-        if let timer { RunLoop.main.add(timer, forMode: .common) }
-    }
-    
-    private func stopTimer(reset: Bool) {
-        timer?.invalidate()
-        timer = nil
-        if reset {
-            startDate = nil
-            elapsed = 0
+
+            mapStateManager.updateForNewLocation(loc)
         }
     }
 }

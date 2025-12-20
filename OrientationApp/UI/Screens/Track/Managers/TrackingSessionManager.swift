@@ -18,44 +18,98 @@ final class TrackingSessionManager: ObservableObject {
     @Published private(set) var sessionId: UUID?
     @Published private(set) var sessionName: String = "New Session"
     
+    // TRACK DATA
     @Published private(set) var track: [CLLocation] = []
     @Published private(set) var checkpoints: [CLLocation] = []
-    @Published private(set) var waypoint: [CLLocation] = []
+    @Published private(set) var waypoints: [CLLocation] = []
     
-    @Published private(set) var stats: TrackingStats = .empty
+    // TIMER
+    @Published private(set) var startDate: Date?
+    @Published private(set) var elapsed: TimeInterval = 0
     
-    // Optional: callback when live activity intent requests a marker
-    var onMarkerRequestedFromLiveActivity: (() -> Void)?
-    
+    private var timer: Timer?
     
     // SESSION LIFECYCLY
-    func startSession() {
+    func startSession(name: String? = nil) {
         AppLog.tracking.info("startSession() called")
+
+        sessionId = UUID()
+        if let name, !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            sessionName = name
+        }
+
+        isTracking = true
+
+        // reset session state
+        track.removeAll()
+        checkpoints.removeAll()
+        waypoints.removeAll()
+
+        startTimer()
     }
-    
+
     func finishSession() {
         AppLog.tracking.info("finishSession() called")
+        isTracking = false
+        stopTimer(reset: false)
     }
     
     func resetSession() {
         AppLog.tracking.info("resetSession() called")
+        isTracking = false
+        sessionId = nil
+        sessionName = "New Session"
+        track.removeAll()
+        checkpoints.removeAll()
+        waypoints.removeAll()
+        stopTimer(reset: true)
     }
     
     // SESSION ACTIONS
-    func addLocationPoint() {
-        AppLog.tracking.info("addLocationPoint() called")
+    func addLocationPoint(_ location: CLLocation) {
+        guard isTracking else { return }
+        track.append(location)
+        AppLog.tracking.debug("addLocationPoint lat=\(location.coordinate.latitude), lon=\(location.coordinate.longitude)")
     }
     
-    func addCheckpoint() {
-        AppLog.tracking.info("addCheckpoint() called")
+    func addCheckpoint(_ location: CLLocation) {
+        guard isTracking else { return }
+        checkpoints.append(location)
+        AppLog.tracking.info("addCheckpoint count=\(self.checkpoints.count)")
     }
     
-    func addWaypoint() {
-        AppLog.tracking.info("addWaypoint() called")
+    func addWaypoint(_ location: CLLocation) {
+        guard isTracking else { return }
+        waypoints.append(location)
+        AppLog.tracking.info("addWaypoint count=\(self.waypoints.count)")
     }
     
-    func removeWaypoint() {
-        AppLog.tracking.info("removeWaypoint() called")
+    func removeAllWaypoints() {
+        AppLog.tracking.info("removeAllWaypoints()")
+        waypoints.removeAll()
+    }
+    
+    // TIMER
+    private func startTimer() {
+        if startDate == nil { startDate = Date() }
+        
+        timer?.invalidate()
+        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            guard let self, let startDate = self.startDate else { return }
+            self.elapsed = Date().timeIntervalSince(startDate)
+        }
+        if let timer { RunLoop.main.add(timer, forMode: .common) }
+        AppLog.tracking.debug("timer started")
+    }
+    
+    private func stopTimer(reset: Bool) {
+        timer?.invalidate()
+        timer = nil
+        if reset {
+            startDate = nil
+            elapsed = 0
+        }
+        AppLog.tracking.debug("timer stopped reset=\(reset)")
     }
     
     // LIVE ACTIVITY INTENT BRIDGE
