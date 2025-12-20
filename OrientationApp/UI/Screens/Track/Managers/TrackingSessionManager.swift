@@ -52,9 +52,10 @@ final class TrackingSessionManager: ObservableObject {
         AppLog.tracking.info("finishSession() called")
         isTracking = false
         stopTimer(reset: false)
+        resetSession()
     }
     
-    func resetSession() {
+    private func resetSession() {
         AppLog.tracking.info("resetSession() called")
         isTracking = false
         sessionId = nil

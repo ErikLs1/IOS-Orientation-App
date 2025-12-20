@@ -85,15 +85,14 @@ struct TrackView: View {
             userLocationManager.requestWhenInUsePermission()
             userLocationManager.startLocationUpdates()
         }
-        .onReceive(userLocationManager.$lastLocation) { loc in
+        .onChange(of: userLocationManager.lastLocation) { _, loc in
             guard let loc else { return }
 
-            if !didInitialFocus {
-                didInitialFocus = true
-                mapStateManager.recenterOnUser(using: loc) 
-            }
+            mapStateManager.focusOnce(on: loc)
 
-            mapStateManager.updateForNewLocation(loc)
+            if trackingSessionManager.isTracking {
+                trackingSessionManager.addLocationPoint(loc)
+            }
         }
     }
 }
