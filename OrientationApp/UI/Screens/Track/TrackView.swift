@@ -8,6 +8,7 @@
 import SwiftUI
 import OSLog
 import MapKit
+import SwiftData
 
 struct TrackView: View {
     @State private var overlayVisible = false
@@ -15,7 +16,7 @@ struct TrackView: View {
     @State private var showSessionSetup = false
 
     @StateObject private var userLocationManager = UserLocationManager()
-    @StateObject private var trackingSessionManager = TrackingSessionManager()
+    @StateObject private var trackingSessionManager = TrackingSessionManager(context: SwiftDataContext.container.mainContext)
     @StateObject private var mapStateManager = MapStateManager()
     @StateObject private var liveActivityManager = LiveActivityManager()
     

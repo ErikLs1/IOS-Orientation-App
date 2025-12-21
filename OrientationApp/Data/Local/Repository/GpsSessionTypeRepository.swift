@@ -10,6 +10,7 @@ import Foundation
 import OSLog
 
 // TODO: LATER PROPER ERROR HANDLING
+@MainActor
 final class GpsSessionTypeRepository: IGpsSessionTypeRepository {
     private let context: ModelContext
     

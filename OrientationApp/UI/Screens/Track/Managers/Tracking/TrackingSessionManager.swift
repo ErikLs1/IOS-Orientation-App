@@ -8,10 +8,12 @@
 import Foundation
 import CoreLocation
 import CoreFoundation
+import SwiftData
 import Combine
 import OSLog
 
 // TODO: LATER IMPLEMENT DELETING THE WAYPOINT
+@MainActor
 final class TrackingSessionManager: ObservableObject {
     
     @Published private(set) var isTracking: Bool = false
@@ -28,63 +30,154 @@ final class TrackingSessionManager: ObservableObject {
     @Published private(set) var elapsed: TimeInterval = 0
     
     private var timer: Timer?
+    private var activeSession: GpsSession?
+    
+    // REPOS
+    private let sessionRepository: IGpsSessionRepository
+    private let locationRepository: IGpsLocationRepository
     
     var onMarkerRequestedFromLiveActivity: (() -> Void)?
     
-    // SESSION LIFECYCLY
-    func startSession(name: String? = nil) {
-        AppLog.tracking.info("startSession() called")
-
-        sessionId = UUID()
-        if let name, !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            sessionName = name
-        }
-
-        isTracking = true
-
-        // reset session state
-        track.removeAll()
-        checkpoints.removeAll()
-        waypoints.removeAll()
-
-        startTimer()
-    }
-
-    func finishSession() {
-        AppLog.tracking.info("finishSession() called")
-        isTracking = false
-        stopTimer(reset: false)
-        resetSession()
+    init(context: ModelContext) {
+        let typeRepo = GpsLocationTypeRepository(context: context)
+        self.sessionRepository = GpsSessionRepository(context: context)
+        self.locationRepository = GpsLocationRepository(context: context, locationTypeRepository: typeRepo)
+        
+        resotereActiveSessionFromDatabase()
     }
     
-    private func resetSession() {
+    private func resotereActiveSessionFromDatabase() {
+        do {
+            guard let session = try sessionRepository.getActiveSession() else { return }
+            activeSession = session
+            sessionId = session.id
+            sessionName = session.name
+            isTracking = true
+            
+            startDate = session.recordedAt
+            startTimer()
+            
+            let locs = try locationRepository.getSessionLocations(for: session)
+            
+            track = locs
+                .filter { $0.type?.id == LocationTypeIds.loc }
+                .map { $0.clLocation }
+            
+            checkpoints = locs
+                .filter { $0.type?.id == LocationTypeIds.cp }
+                .map { $0.clLocation }
+            
+            waypoints = locs
+                .filter { $0.type?.id == LocationTypeIds.wp }
+                .map { $0.clLocation }
+        } catch {
+            AppLog.tracking.error("restoreFromDatabase failed")
+        }
+    }
+    
+    // SESSION LIFECYCLY
+    func startSession(name: String? = nil) {
+        do {
+            let cleanName = (name?.trimmingCharacters(in: .whitespacesAndNewlines)).flatMap { $0.isEmpty ? nil : $0 }
+            let session = try sessionRepository.createSession(
+                name: cleanName ?? "New Session",
+                details: nil,
+                sessionType: nil
+            )
+            
+            activeSession = session
+            sessionId = session.id
+            sessionName = session.name
+            isTracking = true
+            
+            track.removeAll()
+            checkpoints.removeAll()
+            waypoints.removeAll()
+            
+            startDate = session.recordedAt
+            startTimer()
+        } catch {
+            AppLog.tracking.error("startSession failed: \(error.localizedDescription)")
+        }
+        startTimer()
+    }
+    
+    func finishSession() {
+        guard let session = activeSession else {
+            resetUIState()
+            return
+        }
+        
+        do {
+            try sessionRepository.finishSession(session)
+            AppLog.tracking.info("Session finished successfully")
+        } catch {
+            AppLog.tracking.error("Failed to finish sesssion")
+        }
+        
+        resetUIState()
+    }
+    
+    private func resetUIState() {
         AppLog.tracking.info("resetSession() called")
         isTracking = false
         sessionId = nil
         sessionName = "New Session"
+        
         track.removeAll()
         checkpoints.removeAll()
         waypoints.removeAll()
+        
         stopTimer(reset: true)
     }
     
     // SESSION ACTIONS
     func addLocationPoint(_ location: CLLocation) {
-        guard isTracking else { return }
-        track.append(location)
-        AppLog.tracking.debug("addLocationPoint lat=\(location.coordinate.latitude), lon=\(location.coordinate.longitude)")
+        guard isTracking, let session = activeSession else { return }
+        
+        do {
+            try locationRepository.addLocation(
+                session: session,
+                typeId: LocationTypeIds.loc,
+                location: location
+            )
+            track.append(location)
+            AppLog.tracking.info("Location `LOC` added successfully")
+        } catch {
+            AppLog.tracking.error("Failed to add location")
+        }
     }
     
     func addCheckpoint(_ location: CLLocation) {
-        guard isTracking else { return }
-        checkpoints.append(location)
-        AppLog.tracking.info("addCheckpoint count=\(self.checkpoints.count)")
+        guard isTracking, let session = activeSession else { return } // todo: add helper
+        
+        do {
+            try locationRepository.addLocation(
+                session: session,
+                typeId: LocationTypeIds.cp,
+                location: location
+            )
+            checkpoints.append(location)
+            AppLog.tracking.info("Location `CP` added successfully")
+        } catch {
+            AppLog.tracking.error("Failed to add location")
+        }
     }
     
     func addWaypoint(_ location: CLLocation) {
-        guard isTracking else { return }
-        waypoints.append(location)
-        AppLog.tracking.info("addWaypoint count=\(self.waypoints.count)")
+        guard isTracking, let session = activeSession else { return }
+        
+        do {
+            try locationRepository.addLocation(
+                session: session,
+                typeId: LocationTypeIds.wp,
+                location: location
+            )
+            waypoints.append(location)
+            AppLog.tracking.info("Location `WP` added successfully")
+        } catch {
+            AppLog.tracking.error("Failed to add location")
+        }
     }
     
     func removeAllWaypoints() {
@@ -114,6 +207,8 @@ final class TrackingSessionManager: ObservableObject {
         }
         AppLog.tracking.debug("timer stopped reset=\(reset)")
     }
+    
+    // TODO: MORE TO LIVE ACTIVITY? AND SIMPLY CALL START ACTIVITY?
     
     // LIVE ACTIVITY INTENT BRIDGE
     func startListeningForLiveActivityMarkerIntent() {

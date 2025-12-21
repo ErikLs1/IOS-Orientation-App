@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+// TODO: MYABE CREATE DEDICATED FILE FORE COMPONENT STYLES
 struct ActivityRow: View {
     let session: ActivitySession
     
@@ -18,9 +19,6 @@ struct ActivityRow: View {
                     .lineLimit(1)
                     .truncationMode(.tail)
                     .layoutPriority(1)
-                
-                ActivitySyncBadge(state: session.syncState)
-                    .layoutPriority(0)
             }
             
             Text(session.recordedAt.formatted(date: .abbreviated, time: .shortened))
@@ -30,6 +28,10 @@ struct ActivityRow: View {
             Text("\(formatMeters(session.distanceMeters)) • \(formatDuration(session.duration))")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+            
+            ActivitySyncBadge(state: session.syncState)
+                .layoutPriority(0)
+                .padding(.top, 10)
         }
         .padding(.vertical, 6)
     }

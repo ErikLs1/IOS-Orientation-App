@@ -10,6 +10,7 @@ import SwiftData
 import CoreLocation
 
 // TODO: ADD CACHING LATER
+@MainActor
 final class GpsLocationTypeRepository: IGpsLocationTypeRepository {
     private let context: ModelContext
     

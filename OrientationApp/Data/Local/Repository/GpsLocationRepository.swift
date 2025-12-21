@@ -9,6 +9,7 @@ import CoreLocation
 import Foundation
 import SwiftData
 
+@MainActor
 final class GpsLocationRepository : IGpsLocationRepository {
     private let context: ModelContext
     private let locationTypeRepository: IGpsLocationTypeRepository
@@ -42,10 +43,14 @@ final class GpsLocationRepository : IGpsLocationRepository {
     }
     
     func getSessionLocations(for session: GpsSession) throws -> [GpsLocation] {
-        let request = FetchDescriptor<GpsLocation>(
-            predicate: #Predicate { $0.session?.id == session.id },
-            sortBy: [SortDescriptor(\.recordedAt, order: .forward)]
-        )
+        let sessionId = session.id
+
+         let request = FetchDescriptor<GpsLocation>(
+             predicate: #Predicate { loc in
+                 loc.session?.id == sessionId
+             },
+             sortBy: [SortDescriptor(\GpsLocation.recordedAt, order: .forward)]
+         )
 
         do {
             let result = try context.fetch(request)

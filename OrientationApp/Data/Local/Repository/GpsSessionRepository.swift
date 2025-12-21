@@ -8,6 +8,7 @@
 import Foundation
 import SwiftData
 
+@MainActor
 final class GpsSessionRepository: IGpsSessionRepository {
     
     private let context: ModelContext

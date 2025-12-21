@@ -8,6 +8,7 @@
 import SwiftUI
 import MapKit
 import OSLog
+import SwiftData
 
 enum SyncState: String, Hashable {
     case notSynced
@@ -81,17 +82,12 @@ enum MockActivities {
 // MARK: - Activities screen
 
 struct ActivitiesView: View {
-    @StateObject private var activityManager = ActivityManager(loadMock: true)
+    @Environment(\.modelContext) private var modelContext
     
+    @StateObject private var activityManager = ActivityManager()
     @State private var selectedSession: ActivitySession?
-    
-    // Edit
     @State private var editModel: EditActivitySheet.Model?
-    
-    // Delete
     @State private var deleteCandidate: ActivitySession?
-    
-    // Share GPX
     @State private var shareModel: ShareActivitySheet.Model?
     
     var body: some View {
@@ -142,8 +138,9 @@ struct ActivitiesView: View {
         
         .sharedActivitySheet(model: $shareModel)
         
-        .onAppear {
-            activityManager.loadSessions() // stub for now
+        .task {
+            // action performed before the view appears
+            activityManager.loadSessions(using: modelContext)
         }
     }
     
