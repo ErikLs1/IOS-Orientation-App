@@ -30,107 +30,6 @@ final class TrackingSessionManager: ObservableObject {
     private var timer: Timer?
     
     var onMarkerRequestedFromLiveActivity: (() -> Void)?
-    //----------Change later temp solution ----------------
-    // PERSISTENCE
-    private let persistenceURL: URL = {
-        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        let dir = base.appendingPathComponent("Tracking", isDirectory: true)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir.appendingPathComponent("session.json")
-    }()
-
-    private struct PersistedState: Codable {
-        var isTracking: Bool
-        var sessionId: UUID?
-        var sessionName: String
-        var startDate: Date?
-        var track: [CodableLocation]
-        var checkpoints: [CodableLocation]
-        var waypoints: [CodableLocation]
-    }
-
-    private struct CodableLocation: Codable {
-        var latitude: Double
-        var longitude: Double
-        var altitude: Double
-        var horizontalAccuracy: Double
-        var verticalAccuracy: Double
-        var speed: Double
-        var course: Double
-        var timestamp: Date
-
-        init(_ loc: CLLocation) {
-            latitude = loc.coordinate.latitude
-            longitude = loc.coordinate.longitude
-            altitude = loc.altitude
-            horizontalAccuracy = loc.horizontalAccuracy
-            verticalAccuracy = loc.verticalAccuracy
-            speed = loc.speed
-            course = loc.course
-            timestamp = loc.timestamp
-        }
-
-        var clLocation: CLLocation {
-            CLLocation(
-                coordinate: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
-                altitude: altitude,
-                horizontalAccuracy: horizontalAccuracy,
-                verticalAccuracy: verticalAccuracy,
-                course: course,
-                speed: speed,
-                timestamp: timestamp
-            )
-        }
-    }
-
-    init() {
-        restoreFromDisk()
-    }
-
-    private func persist() {
-        let state = PersistedState(
-            isTracking: isTracking,
-            sessionId: sessionId,
-            sessionName: sessionName,
-            startDate: startDate,
-            track: track.map(CodableLocation.init),
-            checkpoints: checkpoints.map(CodableLocation.init),
-            waypoints: waypoints.map(CodableLocation.init)
-        )
-        do {
-            let data = try JSONEncoder().encode(state)
-            try data.write(to: persistenceURL, options: .atomic)
-            AppLog.tracking.debug("persist() wrote state")
-        } catch {
-            AppLog.tracking.error("persist() failed: \(error.localizedDescription)")
-        }
-    }
-
-    private func restoreFromDisk() {
-        do {
-            let data = try Data(contentsOf: persistenceURL)
-            let state = try JSONDecoder().decode(PersistedState.self, from: data)
-            self.isTracking = state.isTracking
-            self.sessionId = state.sessionId
-            self.sessionName = state.sessionName
-            self.startDate = state.startDate
-            self.track = state.track.map { $0.clLocation }
-            self.checkpoints = state.checkpoints.map { $0.clLocation }
-            self.waypoints = state.waypoints.map { $0.clLocation }
-            if isTracking {
-                startTimer()
-            }
-            AppLog.tracking.info("restoreFromDisk() restored state, isTracking=\(self.isTracking)")
-        } catch {
-            AppLog.tracking.info("restoreFromDisk() no state to restore or failed: \(error.localizedDescription)")
-        }
-    }
-
-    private func clearPersistence() {
-        try? FileManager.default.removeItem(at: persistenceURL)
-        AppLog.tracking.debug("clearPersistence() removed file")
-    }
-    //----------Change later temp solution ----------------
     
     // SESSION LIFECYCLY
     func startSession(name: String? = nil) {
@@ -149,7 +48,6 @@ final class TrackingSessionManager: ObservableObject {
         waypoints.removeAll()
 
         startTimer()
-        persist()
     }
 
     func finishSession() {
@@ -168,28 +66,24 @@ final class TrackingSessionManager: ObservableObject {
         checkpoints.removeAll()
         waypoints.removeAll()
         stopTimer(reset: true)
-        clearPersistence()
     }
     
     // SESSION ACTIONS
     func addLocationPoint(_ location: CLLocation) {
         guard isTracking else { return }
         track.append(location)
-        persist()
         AppLog.tracking.debug("addLocationPoint lat=\(location.coordinate.latitude), lon=\(location.coordinate.longitude)")
     }
     
     func addCheckpoint(_ location: CLLocation) {
         guard isTracking else { return }
         checkpoints.append(location)
-        persist()
         AppLog.tracking.info("addCheckpoint count=\(self.checkpoints.count)")
     }
     
     func addWaypoint(_ location: CLLocation) {
         guard isTracking else { return }
         waypoints.append(location)
-        persist()
         AppLog.tracking.info("addWaypoint count=\(self.waypoints.count)")
     }
     

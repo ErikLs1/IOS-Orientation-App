@@ -7,7 +7,7 @@
 
 import Foundation
 
-protocol IGpsLocationType {
+protocol IGpsLocationTypeRepository {
     func getLocationType(by id: UUID) throws -> GpsLocationType
     func getAllLocationTypes() throws -> [GpsLocationType]
 }

@@ -52,7 +52,7 @@ final class TrackingSessionSetupManager: ObservableObject {
         
         do {
             let sessionTypeRepository = GpsSessionTypeRepository(context: context)
-            sessionTypes = try sessionTypeRepository.fetchAll()
+            sessionTypes = try sessionTypeRepository.getAllSessionTypes()
         } catch {
             errorMessage = "Failed to load session types."
         }

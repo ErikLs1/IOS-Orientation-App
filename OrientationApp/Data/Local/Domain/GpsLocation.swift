@@ -7,6 +7,7 @@
 
 import SwiftData
 import SwiftUI
+import CoreLocation
 
 @Model
 final class GpsLocation {
@@ -25,15 +26,15 @@ final class GpsLocation {
     var type: GpsLocationType?
 
     var session: GpsSession?
-    
+
     init(
-        id: UUID,
+        id: UUID = UUID(),
         recordedAt: Date,
         latitude: Double,
         longitude: Double,
         accuracy: Double? = nil,
-        altitude: Double? = nil, v
-        erticalAccuracy: Double? = nil,
+        altitude: Double? = nil,
+        verticalAccuracy: Double? = nil,
         speed: Double? = nil,
         course: Double? = nil,
         type: GpsLocationType? = nil,
@@ -50,5 +51,19 @@ final class GpsLocation {
         self.course = course
         self.type = type
         self.session = session
+    }
+}
+
+extension GpsLocation {
+    var clLocation: CLLocation {
+        CLLocation(
+            coordinate: .init(latitude: latitude, longitude: longitude),
+            altitude: altitude ?? 0,
+            horizontalAccuracy: accuracy ?? -1,
+            verticalAccuracy: verticalAccuracy ?? -1,
+            course: course ?? -1,
+            speed: speed ?? -1,
+            timestamp: recordedAt
+        )
     }
 }

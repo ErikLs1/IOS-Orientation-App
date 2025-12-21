@@ -17,7 +17,7 @@ final class GpsSessionTypeRepository: IGpsSessionTypeRepository {
         self.context = context
     }
     
-    func fetchAll() throws -> [GpsSessionType] {
+    func getAllSessionTypes() throws -> [GpsSessionType] {
         let request = FetchDescriptor<GpsSessionType>(
             sortBy: [SortDescriptor(\GpsSessionType.name, order: .forward)]
         )

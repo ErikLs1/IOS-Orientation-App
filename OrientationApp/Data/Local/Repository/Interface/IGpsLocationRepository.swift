@@ -7,7 +7,7 @@
 import CoreLocation
 import Foundation
 
-protocol IGpsLocation {
-    func addLocation(session: GpsSession, typeId: UUID, location: CLLocation) throws -> GpsLocation
-    func getLocations(for session: GpsSession) throws -> [GpsLocation]
+protocol IGpsLocationRepository {
+    func addLocation(session: GpsSession, typeId: UUID, location: CLLocation) throws -> Void
+    func getSessionLocations(for session: GpsSession) throws -> [GpsLocation]
 }

@@ -24,13 +24,12 @@ final class GpsSession {
     var sessionType: GpsSessionType?
     
     init(
-        id: UUID,
+        id: UUID = UUID(),
         name: String,
         details: String? = nil,
-        recordedAt: Date,
-        isActive: Bool,
+        recordedAt: Date = .now,
+        isActive: Bool = true,
         remoteId: UUID? = nil,
-        locations: [GpsLocation],
         sessionType: GpsSessionType? = nil
     ) {
         self.id = id
@@ -39,7 +38,6 @@ final class GpsSession {
         self.recordedAt = recordedAt
         self.isActive = isActive
         self.remoteId = remoteId
-        self.locations = locations
         self.sessionType = sessionType
     }
 }

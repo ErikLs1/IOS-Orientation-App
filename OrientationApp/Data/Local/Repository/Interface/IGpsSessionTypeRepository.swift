@@ -6,5 +6,5 @@
 //
 
 protocol IGpsSessionTypeRepository {
-    func fetchAll() throws -> [GpsSessionType]
+    func getAllSessionTypes() throws -> [GpsSessionType]
 }
