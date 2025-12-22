@@ -12,10 +12,17 @@ struct HomeView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Text("Home")
+            UserProfileCard(
+                firstName: appState.firstName,
+                lastName: appState.lastName
+            )
+
             Button("Logout") { appState.logout() }
+                .buttonStyle(.borderedProminent)
+                .tint(Theme.orange)
+
+            Spacer()
         }
-        .font(.title)
         .padding()
     }
 }
