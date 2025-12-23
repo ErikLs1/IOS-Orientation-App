@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+// TODO: DIVIDE INTO SEPARATE FILES/COMPONENTS
 struct AuthBackground: View {
     var body: some View {
         ZStack {

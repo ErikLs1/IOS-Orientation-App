@@ -1,46 +1,42 @@
-//
-//  RegisterView.swift
-//  OrientationApp
-//
-//  Created by Erik Lihhats on 07.12.2025.
-//
-
 import SwiftUI
 
 struct RegisterView: View {
-    @EnvironmentObject private var appState: AppState
+    @EnvironmentObject private var authenticationManager: AuthenticationManager
     @EnvironmentObject private var router: Router<AuthRoute>
-
+    
+    // FORM FIELDS
     @State private var firstName = ""
     @State private var lastName = ""
     @State private var email = ""
     @State private var password = ""
-
+    @State private var confirmPassword = ""
+    
+    // FORM STATE
     @State private var isLoading = false
     @State private var showError = false
     @State private var errorMessage = ""
-
+    
     var body: some View {
         ZStack {
             AuthBackground()
-
+            
             ScrollView {
                 VStack(spacing: 18) {
-                    header
-
+                    // REGISTER HEADER
+                    VStack(spacing: 10) {
+                        Image(systemName: "person.crop.circle.badge.plus")
+                            .font(.system(size: 40, weight: .semibold))
+                            .foregroundStyle(Theme.orange)
+                        
+                        Text("Create account")
+                            .font(.largeTitle.bold())
+                    }
+                    
+                    // FORM
                     AuthCard {
-                        AuthField(
-                            title: "First name",
-                            systemImage: "person.fill",
-                            text: $firstName, submitLabel: .next
-                        )
-                        AuthField(
-                            title: "Last name",
-                            systemImage: "person.fill",
-                            text: $lastName,
-                            submitLabel: .next
-                        )
-
+                        AuthField(title: "First name", systemImage: "person.fill", text: $firstName, submitLabel: .next)
+                        AuthField(title: "Last name", systemImage: "person.fill", text: $lastName, submitLabel: .next)
+                        
                         AuthField(
                             title: "Email",
                             systemImage: "envelope.fill",
@@ -49,23 +45,30 @@ struct RegisterView: View {
                             textContentType: .username,
                             submitLabel: .next
                         )
-
-                        AuthField(
+                        
+                        AuthPasswordField(
                             title: "Password",
                             systemImage: "lock.fill",
-                            isSecure: true,
                             text: $password,
                             textContentType: .newPassword,
-                            submitLabel: .go,
-                            onSubmit: { Task { await doRegister() } }
+                            submitLabel: .next
                         )
-
+                        
+                        AuthPasswordField(
+                            title: "Confirm password",
+                            systemImage: "lock.fill",
+                            text: $confirmPassword,
+                            textContentType: .newPassword,
+                            submitLabel: .go,
+                            onSubmit: { Task { await performLogin() } }
+                        )
+                        
                         AuthPrimaryButton(title: "Create Account", isLoading: isLoading) {
-                            Task { await doRegister() }
+                            Task { await performLogin() }
                         }
                         .disabled(!canSubmit)
                         .opacity(canSubmit ? 1 : 0.5)
-
+                        
                         Button {
                             router.back()
                         } label: {
@@ -100,48 +103,35 @@ struct RegisterView: View {
             Text(errorMessage)
         }
     }
-
-    private var header: some View {
-        VStack(spacing: 10) {
-            Image(systemName: "person.crop.circle.badge.plus")
-                .font(.system(size: 40, weight: .semibold))
-                .foregroundStyle(Theme.orange)
-
-            Text("Create account")
-                .font(.largeTitle.bold())
-
-            Text("Join to save and sync your tracked sessions.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-        }
-    }
-
+    
     private var canSubmit: Bool {
-        !isLoading &&
-        !firstName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-        !lastName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-        !email.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-        password.count >= 6
+        authenticationManager.canRegister(
+            firstName: firstName,
+            lastName: lastName,
+            email: email,
+            password: password,
+            confirmPassword: confirmPassword,
+            isLoading: isLoading
+        )
     }
 
-    @MainActor
-    private func doRegister() async {
-        guard canSubmit else { return }
+    private func performLogin() async {
         isLoading = true
         defer { isLoading = false }
 
         do {
-            try await appState.register(
-                email: email.trimmingCharacters(in: .whitespacesAndNewlines),
+            try await authenticationManager.register(
+                email: email,
                 password: password,
-                firstName: firstName.trimmingCharacters(in: .whitespacesAndNewlines),
-                lastName: lastName.trimmingCharacters(in: .whitespacesAndNewlines)
+                firstName: firstName,
+                lastName: lastName,
+                confirmPassword: confirmPassword
             )
         } catch {
             errorMessage = error.localizedDescription
             showError = true
         }
     }
+
 }
 

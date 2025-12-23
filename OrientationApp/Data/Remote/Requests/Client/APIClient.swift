@@ -10,7 +10,7 @@ import Foundation
 final class APIClient {
     private let baseURL: URL
     private let session: URLSession
-    private let tokenStore: TokenStore
+    private let tokenStore: ITokenStore
 
     private let encoder: JSONEncoder
     private let decoder: JSONDecoder
@@ -18,7 +18,7 @@ final class APIClient {
     init(
         baseURL: URL = ApiConstants.baseURL,
         session: URLSession = .shared,
-        tokenStore: TokenStore = KeychainTokenStore()
+        tokenStore: ITokenStore = KeychainTokenStore()
     ) {
         self.baseURL = baseURL
         self.session = session

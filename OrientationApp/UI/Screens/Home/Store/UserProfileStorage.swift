@@ -28,6 +28,6 @@ final class UserProfileStorage : IUserProfileStorage {
     
     func clear() {
         UserDefaults.standard.removeObject(forKey: Keys.firstName)
-        UserDefaults.standard.removeObject(forKey: Keys.firstName)
+        UserDefaults.standard.removeObject(forKey: Keys.lastName)
     }
 }

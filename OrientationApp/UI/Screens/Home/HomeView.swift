@@ -8,16 +8,19 @@
 import SwiftUI
 
 struct HomeView: View {
-    @EnvironmentObject private var appState: AppState
+    @EnvironmentObject private var authenticationManager: AuthenticationManager
+    @State private var language: AppLanguage = .english
 
     var body: some View {
         VStack(spacing: 16) {
             UserProfileCard(
-                firstName: appState.firstName,
-                lastName: appState.lastName
+                firstName: authenticationManager.firstName,
+                lastName: authenticationManager.lastName
             )
+            
+            LanguageCard(selected: $language)
 
-            Button("Logout") { appState.logout() }
+            Button("Logout") { authenticationManager.logout() }
                 .buttonStyle(.borderedProminent)
                 .tint(Theme.orange)
 
@@ -30,3 +33,4 @@ struct HomeView: View {
 #Preview {
     HomeView()
 }
+

@@ -8,10 +8,10 @@
 import SwiftUI
 
 struct MainView: View {
-    @EnvironmentObject private var appState: AppState
+    @EnvironmentObject private var authenticationManager: AuthenticationManager
 
     var body: some View {
-        if appState.isAuthenticated {
+        if authenticationManager.isAuthenticated {
             AppTabsView()
         } else {
             AuthFlowView()

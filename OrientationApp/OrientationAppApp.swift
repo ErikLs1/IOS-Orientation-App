@@ -10,7 +10,7 @@ import SwiftData
 
 @main
 struct OrientationAppApp: App {
-    @StateObject private var appState = AppState()
+    @StateObject private var authenticationManager = AuthenticationManager()
 
     init() {
         SwiftDataContext.seedIfNeeded()
@@ -19,7 +19,7 @@ struct OrientationAppApp: App {
     var body: some Scene {
         WindowGroup {
             MainView()
-                .environmentObject(appState)
+                .environmentObject(authenticationManager)
         }
         .modelContainer(SwiftDataContext.container)
     }

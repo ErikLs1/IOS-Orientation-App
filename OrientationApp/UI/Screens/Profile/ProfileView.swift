@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ProfileView: View {
-    @EnvironmentObject private var appState: AppState
+    @EnvironmentObject private var authenticationManager: AuthenticationManager
 
     var body: some View {
         Text("Profile")
@@ -19,7 +19,7 @@ struct ProfileView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
-                        appState.logout()
+                        authenticationManager.logout()
                     } label: {
                         Image(systemName: "rectangle.portrait.and.arrow.right")
                             .font(.title3)

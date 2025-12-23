@@ -25,7 +25,7 @@ final class GpsLocationRepository : IGpsLocationRepository {
     func addLocation(session: GpsSession, typeId: UUID, location: CLLocation) throws -> Void {
         let locationType = try locationTypeRepository.getLocationType(by: typeId)
         
-        var location = GpsLocation(
+        let location = GpsLocation(
             recordedAt: location.timestamp,
             latitude: location.coordinate.latitude,
             longitude: location.coordinate.longitude,
