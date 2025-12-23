@@ -83,7 +83,7 @@ struct TrackView: View {
             )
         }
         .onAppear {
-            userLocationManager.requestWhenInUsePermission()
+            userLocationManager.requestAlwaysPermission()
             userLocationManager.startLocationUpdates()
             
             // When Live Activity button is tapped -> add a checkpoint (for now)

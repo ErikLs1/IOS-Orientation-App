@@ -24,8 +24,10 @@ final class GpsLocation {
     var course: Double?
 
     var type: GpsLocationType?
-
     var session: GpsSession?
+    
+    var isSynced: Bool
+    var remoteId: UUID?
 
     init(
         id: UUID = UUID(),
@@ -38,7 +40,9 @@ final class GpsLocation {
         speed: Double? = nil,
         course: Double? = nil,
         type: GpsLocationType? = nil,
-        session: GpsSession? = nil
+        session: GpsSession? = nil,
+        isSynced: Bool = false,
+          remoteId: UUID? = nil
     ) {
         self.id = id
         self.recordedAt = recordedAt
@@ -51,6 +55,8 @@ final class GpsLocation {
         self.course = course
         self.type = type
         self.session = session
+        self.isSynced = isSynced
+        self.remoteId = remoteId
     }
 }
 

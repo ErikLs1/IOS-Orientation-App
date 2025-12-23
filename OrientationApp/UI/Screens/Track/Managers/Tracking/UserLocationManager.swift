@@ -46,6 +46,8 @@ final class UserLocationManager: NSObject, ObservableObject, CLLocationManagerDe
         AppLog.location.info("startLocationUpdates()")
         isUpdatingLocation = true
         manager.startUpdatingLocation()
+        manager.pausesLocationUpdatesAutomatically = false
+        manager.allowsBackgroundLocationUpdates = true
     }
     
     func stopLocationUpdates() {
