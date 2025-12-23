@@ -66,10 +66,10 @@ final class AuthenticationManager: ObservableObject {
         email: String,
         password: String
     ) async throws {
-        if let error = AuthenticationValidators.validateLogin(
+        if AuthenticationValidators.validateLogin(
             email: email,
             password: password
-        ) {
+        ) != nil {
             return
         }
         
@@ -93,13 +93,13 @@ final class AuthenticationManager: ObservableObject {
         lastName: String,
         confirmPassword: String
     ) async throws {
-        if let error = AuthenticationValidators.validateRegister(
+        if AuthenticationValidators.validateRegister(
             firstName: firstName,
             lastName: lastName,
             email: email,
             password: password,
             confirmPassword: confirmPassword,
-        ) {
+        ) != nil {
             return
         }
     

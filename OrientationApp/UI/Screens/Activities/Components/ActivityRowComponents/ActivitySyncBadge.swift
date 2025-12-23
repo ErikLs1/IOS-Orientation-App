@@ -36,6 +36,3 @@ struct ActivitySyncBadge: View {
     }
 }
 
-#Preview {
-//    ActivitySyncBadge()
-}

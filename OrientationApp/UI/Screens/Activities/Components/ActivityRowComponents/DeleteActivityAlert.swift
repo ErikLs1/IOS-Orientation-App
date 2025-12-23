@@ -33,7 +33,3 @@ extension View {
         }
     }
 }
-
-#Preview {
-//    DeleteActivityAlert()
-}

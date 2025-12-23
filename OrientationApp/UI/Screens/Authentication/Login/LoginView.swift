@@ -69,7 +69,7 @@ struct LoginView: View {
                         Button {
                             router.navigate(to: .register)
                         } label: {
-                            Text("**Create one**")
+                            Text("**Create account**")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }

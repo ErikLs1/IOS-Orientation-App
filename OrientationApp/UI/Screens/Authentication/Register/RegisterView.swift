@@ -34,8 +34,18 @@ struct RegisterView: View {
                     
                     // FORM
                     AuthCard {
-                        AuthField(title: "First name", systemImage: "person.fill", text: $firstName, submitLabel: .next)
-                        AuthField(title: "Last name", systemImage: "person.fill", text: $lastName, submitLabel: .next)
+                        AuthField(
+                            title: "First name",
+                            systemImage: "person.fill",
+                            text: $firstName,
+                            submitLabel: .next
+                        )
+                        AuthField(
+                            title: "Last name",
+                            systemImage: "person.fill",
+                            text: $lastName,
+                            submitLabel: .next
+                        )
                         
                         AuthField(
                             title: "Email",
@@ -72,7 +82,7 @@ struct RegisterView: View {
                         Button {
                             router.back()
                         } label: {
-                            Text("Already have an account? **Sign in**")
+                            Text("**Sign in**")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }

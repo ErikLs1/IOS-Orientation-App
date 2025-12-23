@@ -22,7 +22,7 @@ struct ActivityHistoryMapView: View {
             Map(position: $position) {
                 if session.track.count > 1 {
                     MapPolyline(coordinates: session.track)
-                        .stroke(.orange, lineWidth: 4) // use Theme.orange if you want
+                        .stroke(.orange, lineWidth: 4)
                 }
 
                 if let start = session.track.first {

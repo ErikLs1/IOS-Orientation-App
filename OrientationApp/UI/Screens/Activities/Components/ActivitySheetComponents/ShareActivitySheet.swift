@@ -30,6 +30,3 @@ extension View {
     }
 }
 
-#Preview {
-//    ShareActivitySheet()
-}

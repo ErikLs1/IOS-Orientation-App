@@ -33,7 +33,3 @@ struct ActivityRowMenu: View {
         .buttonStyle(.borderless)
     }
 }
-
-#Preview {
-    //    ActivityRowMenu()
-}

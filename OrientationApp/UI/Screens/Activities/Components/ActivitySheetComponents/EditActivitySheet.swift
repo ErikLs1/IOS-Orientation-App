@@ -64,6 +64,3 @@ extension View {
     }
 }
 
-#Preview {
-//    EditActivitySheet()
-}

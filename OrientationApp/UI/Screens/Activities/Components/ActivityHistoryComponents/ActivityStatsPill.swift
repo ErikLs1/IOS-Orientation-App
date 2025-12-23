@@ -34,7 +34,3 @@ struct ActivityStatsPill: View {
         return h > 0 ? String(format: "%d:%02d:%02d", h, m, sec) : String(format: "%d:%02d", m, sec)
     }
 }
-
-#Preview {
-//    ActivityStatsPill()
-}
