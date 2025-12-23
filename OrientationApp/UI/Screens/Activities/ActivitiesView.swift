@@ -25,61 +25,15 @@ struct ActivitySession: Identifiable, Hashable {
     let distanceMeters: Double
     let duration: TimeInterval
     
-    let track: [CLLocationCoordinate2D]          // LOC points
-    let checkpoints: [CLLocationCoordinate2D]    // CP markers
-    let waypoint: CLLocationCoordinate2D?        // WP marker (optional)
+    let track: [CLLocationCoordinate2D]
+    let checkpoints: [CLLocationCoordinate2D]
+    let waypoint: CLLocationCoordinate2D?    
     
     var syncState: SyncState = .notSynced
     
     static func == (lhs: ActivitySession, rhs: ActivitySession) -> Bool { lhs.id == rhs.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 }
-
-enum MockActivities {
-    static let sessions: [ActivitySession] = {
-        let now = Date()
-        
-        let track1: [CLLocationCoordinate2D] = [
-            .init(latitude: 59.4378, longitude: 24.7535),
-            .init(latitude: 59.4382, longitude: 24.7552),
-            .init(latitude: 59.4389, longitude: 24.7571),
-            .init(latitude: 59.4396, longitude: 24.7592),
-            .init(latitude: 59.4403, longitude: 24.7610),
-        ]
-        
-        let track2: [CLLocationCoordinate2D] = [
-            .init(latitude: 59.4249, longitude: 24.6990),
-            .init(latitude: 59.4255, longitude: 24.7014),
-            .init(latitude: 59.4262, longitude: 24.7040),
-            .init(latitude: 59.4270, longitude: 24.7067),
-        ]
-        
-        return [
-            ActivitySession(
-                id: UUID(),
-                name: "Evening Run",
-                recordedAt: now.addingTimeInterval(-3600 * 24 * 2),
-                distanceMeters: 5200,
-                duration: 31 * 60,
-                track: track1,
-                checkpoints: [track1[2]],
-                waypoint: track1.last
-            ),
-            ActivitySession(
-                id: UUID(),
-                name: "Forest Walk",
-                recordedAt: now.addingTimeInterval(-3600 * 24 * 7),
-                distanceMeters: 3100,
-                duration: 45 * 60,
-                track: track2,
-                checkpoints: [track2[1], track2[3]],
-                waypoint: nil
-            )
-        ]
-    }()
-}
-
-// MARK: - Activities screen
 
 struct ActivitiesView: View {
     @Environment(\.modelContext) private var modelContext
@@ -139,7 +93,7 @@ struct ActivitiesView: View {
         .sharedActivitySheet(model: $shareModel)
         
         .task {
-            // action performed before the view appears
+
             activityManager.loadSessions(using: modelContext)
         }
     }

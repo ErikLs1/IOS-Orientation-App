@@ -36,9 +36,14 @@ final class TrackingSessionManager: ObservableObject {
     private let sessionRepository: IGpsSessionRepository
     private let locationRepository: IGpsLocationRepository
     
+    private let context: ModelContext
+    private let syncService = SyncSessionManager() // TODO: USE INTERFACE
+    
     var onMarkerRequestedFromLiveActivity: (() -> Void)?
     
+    // TODO: use intefaces
     init(context: ModelContext) {
+        self.context = context
         let typeRepo = GpsLocationTypeRepository(context: context)
         self.sessionRepository = GpsSessionRepository(context: context)
         self.locationRepository = GpsLocationRepository(context: context, locationTypeRepository: typeRepo)
@@ -76,6 +81,7 @@ final class TrackingSessionManager: ObservableObject {
     }
     
     // SESSION LIFECYCLY
+    // TODO: PASS SESSION TYPE SINCE NOW FEELS LIKE DO NOT PASS
     func startSession(name: String? = nil) {
         do {
             let cleanName = (name?.trimmingCharacters(in: .whitespacesAndNewlines)).flatMap { $0.isEmpty ? nil : $0 }
