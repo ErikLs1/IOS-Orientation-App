@@ -19,6 +19,7 @@ final class ActivityManager: ObservableObject {
     private var context: ModelContext?
     private var sessionRepository: IGpsSessionRepository?
     private var locationRepository: IGpsLocationRepository?
+    private let syncSessionManager = SyncSessionManager()
     
     // TODO: LATER USE INTERFACES
     private func ensureRepositoriesLoaded(using context: ModelContext) {
@@ -74,6 +75,9 @@ final class ActivityManager: ObservableObject {
         }
         let endTime = locPoints.last?.recordedAt ?? session.recordedAt
         let duration = max(0, endTime.timeIntervalSince(session.recordedAt))
+        let hasUnsynced = locations.contains { !$0.isSynced }
+        let derivedSyncState: SyncState = (!hasUnsynced && session.remoteId != nil) ? .synced : .notSynced
+
 
         return ActivitySession(
             id: session.id,
@@ -84,7 +88,7 @@ final class ActivityManager: ObservableObject {
             track: trackCoords,
             checkpoints: checkpointCoords,
             waypoint: nil,
-            syncState: .notSynced
+            syncState: derivedSyncState
         )
     }
     
@@ -136,19 +140,47 @@ final class ActivityManager: ObservableObject {
     }
     
     func syncSession(id: UUID) async{
+        guard let context, let sessionRepository, let locationRepository else { return }
         guard let idx = sessions.firstIndex(where: { $0.id == id }) else { return }
         
-        if sessions[idx].syncState == .syncing {
-            AppLog.activity.info("syncSession ignored -> already syncing id=\(id.uuidString)")
-            return
-        }
-        
-        AppLog.activity.info("syncSession start id=\(id.uuidString)")
+        if sessions[idx].syncState == .syncing { return }
         sessions[idx].syncState = .syncing
+        lastErrorMessage = nil
         
-        try? await Task.sleep(nanoseconds: 800_000_000)
-        
-        sessions[idx].syncState = .synced
-        AppLog.activity.info("syncSession success id=\(id.uuidString)")
+        do {
+            // TODO: METHOD GET SESSSION BY ID
+            let fd = FetchDescriptor<GpsSession>(predicate: #Predicate { $0.id == id })
+            guard let localSession = try context.fetch(fd).first else {
+                throw APIError.requestFailed(message: "Local session not found")
+            }
+            
+            guard let sessionTypeId = localSession.sessionType?.id else {
+                throw APIError.requestFailed(message: "Session type missing (cannot create remote session)")
+            }
+            
+            // if remote id exists take it else sync
+            let remoteId: UUID
+            if let rid = localSession.remoteId {
+                remoteId = rid
+            } else {
+                remoteId = try await syncSessionManager.syncRemoteSession(
+                    for: localSession,
+                    sessionTypeId: sessionTypeId,
+                    context: context
+                )
+            }
+            
+            let locs = try locationRepository.getSessionLocations(for: localSession)
+            
+            _ = try await syncSessionManager.synRemoteLocations(
+                sessionRemoteId: remoteId,
+                localLocations: locs,
+                context: context
+            )
+            sessions[idx].syncState = .synced
+        } catch {
+            sessions[idx].syncState = .failed
+            lastErrorMessage = error.localizedDescription
+        }
     }
 }

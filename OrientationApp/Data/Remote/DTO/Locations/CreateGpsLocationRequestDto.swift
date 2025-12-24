@@ -14,6 +14,5 @@ struct CreateGpsLocationRequestDto: Codable {
     let accuracy: Double?
     let altitude: Double?
     let verticalAccuracy: Double?
-    let gpsSessionId: UUID
     let gpsLocationTypeId: UUID
 }

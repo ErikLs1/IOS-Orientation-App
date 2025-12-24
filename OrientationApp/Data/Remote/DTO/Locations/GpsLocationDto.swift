@@ -8,5 +8,7 @@
 import Foundation
 
 struct GpsLocationDto: Codable {
-    let id: UUID
+    let locationsAdded: Int
+    let locationsReceived: Int
+    let gpsSessionId: UUID
 }

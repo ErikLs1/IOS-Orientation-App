@@ -5,6 +5,8 @@
 //  Created by Erik Lihhats on 23.12.2025.
 //
 
+import Foundation
+
 final class LocationsRemote {
     private let client: APIClient
     
@@ -12,10 +14,10 @@ final class LocationsRemote {
         self.client = client
     }
     
-    func createLocation(_ dto: CreateGpsLocationRequestDto) async throws -> GpsLocationDto {
+    func createLocation(sessionId: UUID, body: [CreateGpsLocationRequestDto]) async throws -> GpsLocationDto {
         try await client.post(
-            ApiConstants.apiBasePath + "/GpsLocations",
-            body: dto,
+            ApiConstants.apiBasePath + "/GpsLocations/bulk/\(sessionId.uuidString)",
+            body: body,
             auth: true
         )
     }

@@ -70,7 +70,7 @@ struct TrackView: View {
                 onCancel: { showSessionSetup = false },
                 onStart: { name, sessionTypeId in
                     showSessionSetup = false
-                    trackingSessionManager.startSession(name: name)
+                    trackingSessionManager.startSession(name: name, sessionTypeId: sessionTypeId)
                     
                     // seed first point if you already have location
                     if let loc = userLocationManager.lastLocation {

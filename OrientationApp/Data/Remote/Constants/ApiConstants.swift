@@ -8,6 +8,7 @@
 import Foundation
 
 enum ApiConstants {
+
     static let baseURL = URL(string: "https://sportmap.akaver.com")!
     static let apiBasePath = "/api/v1"
 }

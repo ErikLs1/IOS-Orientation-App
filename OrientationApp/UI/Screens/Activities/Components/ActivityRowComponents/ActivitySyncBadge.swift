@@ -10,29 +10,23 @@ import SwiftUI
 
 struct ActivitySyncBadge: View {
     let state: SyncState
-    
+
     var body: some View {
-        Group {
-            switch state {
-            case .notSynced:
-                Label("Not synced", systemImage: "icloud.slash")
-            case .syncing:
-                HStack(spacing: 6) {
-                    ProgressView().controlSize(.small)
-                    Text("Syncing")
-                }
-            case .synced:
-                Label("Synced", systemImage: "checkmark.icloud")
-            case .failed:
-                Label("Failed", systemImage: "exclamationmark.icloud")
+        HStack(spacing: 6) {
+            if state == .syncing {
+                ProgressView().controlSize(.small)
+            } else {
+                Image(systemName: state.systemImage)
             }
+
+            Text(state.title)
         }
-        .font(.caption2)
+        .font(.caption2.weight(.semibold))
         .lineLimit(1)
-        .foregroundStyle(.secondary)
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
-        .background(.thinMaterial, in: Capsule())
+        .foregroundStyle(state.textColor)
+        .background(state.tint, in: Capsule())
     }
 }
 

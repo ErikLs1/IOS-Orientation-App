@@ -82,13 +82,17 @@ final class TrackingSessionManager: ObservableObject {
     
     // SESSION LIFECYCLY
     // TODO: PASS SESSION TYPE SINCE NOW FEELS LIKE DO NOT PASS
-    func startSession(name: String? = nil) {
+    func startSession(name: String? = nil, sessionTypeId: UUID) {
         do {
+            // GET SESSION TYPE BY ID METHOD
+            let fd = FetchDescriptor<GpsSessionType>(predicate: #Predicate { $0.id == sessionTypeId })
+            let sessionType = try context.fetch(fd).first
+            
             let cleanName = (name?.trimmingCharacters(in: .whitespacesAndNewlines)).flatMap { $0.isEmpty ? nil : $0 }
             let session = try sessionRepository.createSession(
                 name: cleanName ?? "New Session",
-                details: nil,
-                sessionType: nil
+                details: "some details of the sesssion",
+                sessionType: sessionType
             )
             
             activeSession = session
@@ -102,6 +106,20 @@ final class TrackingSessionManager: ObservableObject {
             
             startDate = session.recordedAt
             startTimer()
+            
+            // ✅ best-effort remote creation (don’t block local tracking)
+              Task {
+                  do {
+                      _ = try await self.syncService.syncRemoteSession(
+                          for: session,
+                          sessionTypeId: sessionTypeId,
+                          context: self.context
+                      )
+                  } catch {
+                      // offline / not logged in → fine, you’ll create remote later on manual Sync
+                      AppLog.tracking.error("Remote session create failed: \(error.localizedDescription)")
+                  }
+              }
         } catch {
             AppLog.tracking.error("startSession failed: \(error.localizedDescription)")
         }

@@ -50,6 +50,16 @@ final class APIClient {
         }
     }
     
+    func postVoid<Body: Encodable>(
+        _ path: String,
+        body: Body,
+        auth: Bool = false
+    ) async throws {
+        let data = try encoder.encode(body)
+        let request = try makePostRequest(path: path, body: data, auth: auth)
+        _ = try await send(request)
+    }
+    
     private func makePostRequest(path: String, body: Data, auth: Bool) throws -> URLRequest {
         guard let url = URL(string: path, relativeTo: baseURL) else {
             throw APIError.invalidURL
@@ -82,9 +92,20 @@ final class APIClient {
         guard let http = response as? HTTPURLResponse else {
             throw APIError.badResponse
         }
+        
+        let url = request.url?.absoluteString ?? "<nil url>"
+        print("[HTTP] \(request.httpMethod ?? "") \(url) -> \(http.statusCode) bytes=\(data.count)")
+        print("[HTTP] response headers:", http.allHeaderFields)
+
+        if let bodyText = String(data: data, encoding: .utf8), !bodyText.isEmpty {
+            print("[HTTP] response body:", bodyText)
+        } else {
+            print("[HTTP] response body: <EMPTY>")
+        }
 
         guard (200...299).contains(http.statusCode) else {
-            throw APIError.httpError(statusCode: http.statusCode, message: "some error")
+            let bodyText = String(data: data, encoding: .utf8)
+            throw APIError.httpError(statusCode: http.statusCode, message: bodyText)
         }
 
         return (data, http)

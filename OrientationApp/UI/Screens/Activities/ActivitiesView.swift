@@ -15,6 +15,42 @@ enum SyncState: String, Hashable {
     case syncing
     case synced
     case failed
+    
+    var title: String {
+        switch self {
+        case .notSynced: return "Not synced"
+        case .syncing: return "Syncing"
+        case .synced: return "Synced"
+        case .failed: return "Failed"
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .notSynced: return "icloud.slash"
+        case .syncing: return "arrow.triangle.2.circlepath"
+        case .synced: return "checkmark.icloud"
+        case .failed: return "exclamationmark.icloud"
+        }
+    }
+
+    var tint: Color {
+        switch self {
+        case .synced: return .green
+        case .notSynced: return .yellow
+        case .syncing: return .blue
+        case .failed: return .red
+        }
+    }
+
+    var textColor: Color {
+        // yellow needs darker text to be readable
+        switch self {
+        case .notSynced: return .black
+        default: return .white
+        }
+    }
+    
 }
 
 // MARK: - Model + Mock data (UI-only)  ✅ keep for now, move later to Persistence/Domain
