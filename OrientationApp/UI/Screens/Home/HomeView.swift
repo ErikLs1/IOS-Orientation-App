@@ -9,7 +9,7 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject private var authenticationManager: AuthenticationManager
-    @State private var language: AppLanguage = .english
+    @EnvironmentObject private var languageManager: LanguageManager
 
     var body: some View {
         VStack(spacing: 16) {
@@ -18,7 +18,12 @@ struct HomeView: View {
                 lastName: authenticationManager.lastName
             )
             
-            LanguageCard(selected: $language)
+            LanguageCard(
+                selected: Binding(
+                    get: { languageManager.language },
+                    set: { languageManager.language = $0 }
+                )
+            )
 
             Button("Logout") { authenticationManager.logout() }
                 .buttonStyle(.borderedProminent)

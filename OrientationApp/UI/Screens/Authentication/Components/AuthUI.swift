@@ -48,7 +48,7 @@ struct AuthCard<Content: View>: View {
 }
 
 struct AuthField: View {
-    let title: String
+    let title: LocalizedStringKey
     let systemImage: String
     var isSecure: Bool = false
 

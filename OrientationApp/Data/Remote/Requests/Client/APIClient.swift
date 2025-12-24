@@ -93,15 +93,6 @@ final class APIClient {
             throw APIError.badResponse
         }
         
-        let url = request.url?.absoluteString ?? "<nil url>"
-        print("[HTTP] \(request.httpMethod ?? "") \(url) -> \(http.statusCode) bytes=\(data.count)")
-        print("[HTTP] response headers:", http.allHeaderFields)
-
-        if let bodyText = String(data: data, encoding: .utf8), !bodyText.isEmpty {
-            print("[HTTP] response body:", bodyText)
-        } else {
-            print("[HTTP] response body: <EMPTY>")
-        }
 
         guard (200...299).contains(http.statusCode) else {
             let bodyText = String(data: data, encoding: .utf8)

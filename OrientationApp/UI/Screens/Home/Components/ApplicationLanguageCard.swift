@@ -11,8 +11,6 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case english
     case estonian
     case russian
-    case finnish
-    case german
 
     var id: Self { self }
 
@@ -21,19 +19,23 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .english: return "English"
         case .estonian: return "Eesti"
         case .russian: return "Русский"
-        case .finnish: return "Suomi"
-        case .german: return "Deutsch"
         }
     }
 
-    /// Emoji flag (simple + works everywhere)
+    /// These must match your translations in the String Catalog
+    var localeIdentifier: String {
+        switch self {
+        case .english: return "en"
+        case .estonian: return "et"
+        case .russian: return "ru"
+        }
+    }
+
     var flag: String {
         switch self {
         case .english: return "🇬🇧"
         case .estonian: return "🇪🇪"
         case .russian: return "🇷🇺"
-        case .finnish: return "🇫🇮"
-        case .german: return "🇩🇪"
         }
     }
 }

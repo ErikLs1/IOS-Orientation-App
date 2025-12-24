@@ -11,6 +11,7 @@ import SwiftData
 @main
 struct OrientationAppApp: App {
     @StateObject private var authenticationManager = AuthenticationManager()
+    @StateObject private var languageManager = LanguageManager()
 
     init() {
         SwiftDataContext.seedIfNeeded()
@@ -20,6 +21,8 @@ struct OrientationAppApp: App {
         WindowGroup {
             MainView()
                 .environmentObject(authenticationManager)
+                .environmentObject(languageManager)
+                .environment(\.locale, languageManager.locale)
         }
         .modelContainer(SwiftDataContext.container)
     }

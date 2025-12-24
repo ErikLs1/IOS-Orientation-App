@@ -40,7 +40,7 @@ struct LoginView: View {
                     // FORM
                     AuthCard {
                         AuthField(
-                            title: "Email",
+                            title: "auth.field.email",
                             systemImage: "envelope.fill",
                             text: $email,
                             keyboardType: .emailAddress,
