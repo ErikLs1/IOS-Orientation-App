@@ -29,17 +29,17 @@ struct EditActivitySheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Activity name") {
-                    TextField("Name", text: $name)
+                Section(L10n.Activities.Edit.sectionTitle) {
+                    TextField(L10n.Activities.Edit.namePlaceholder, text: $name)
                 }
             }
-            .navigationTitle("Edit")
+            .navigationTitle(L10n.Activities.Edit.title)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(L10n.Common.cancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
+                    Button(L10n.Common.save) {
                         onSave(sessionId, name)
                         dismiss()
                     }

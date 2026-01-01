@@ -26,18 +26,34 @@ struct ActivityHistoryMapView: View {
                 }
 
                 if let start = session.track.first {
-                    Marker("Start", systemImage: "play.fill", coordinate: start)
+                    Marker(
+                        L10n.Activities.History.start,
+                        systemImage: Icons.Activities.Map.start,
+                        coordinate: start
+                    )
                 }
                 if let end = session.track.last {
-                    Marker("Finish", systemImage: "stop.fill", coordinate: end)
+                    Marker(
+                        L10n.Activities.History.finish,
+                        systemImage: Icons.Activities.Map.finish,
+                        coordinate: end
+                    )
                 }
 
                 ForEach(Array(session.checkpoints.enumerated()), id: \.offset) { idx, cp in
-                    Marker("CP \(idx + 1)", systemImage: "flag.fill", coordinate: cp)
+                    Marker(
+                        L10n.Activities.History.checkpoint(idx + 1),
+                        systemImage: Icons.Activities.Map.checkpoint,
+                        coordinate: cp
+                    )
                 }
 
                 if let wp = session.waypoint {
-                    Marker("WP", systemImage: "mappin.circle.fill", coordinate: wp)
+                    Marker(
+                        L10n.Activities.History.waypoint,
+                        systemImage: Icons.Activities.Map.waypoint,
+                        coordinate: wp
+                    )
                 }
             }
             .mapStyle(.standard)
@@ -49,7 +65,7 @@ struct ActivityHistoryMapView: View {
             )
             .padding(.bottom, 18)
         }
-        .navigationTitle("History")
+        .navigationTitle(L10n.Activities.History.title)
         .navigationBarTitleDisplayMode(.inline)
     }
 

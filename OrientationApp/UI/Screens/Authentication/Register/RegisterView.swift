@@ -102,7 +102,7 @@ struct RegisterView: View {
                 Button {
                     router.back()
                 } label: {
-                    Image(systemName: Icons.Auth.back)
+                    Image(systemName: Icons.Navigation.chevronLeft)
                         .font(.system(size: 16, weight: .semibold))
                 }
             }

@@ -20,7 +20,7 @@ struct UserProfileCard: View {
                     .foregroundStyle(Theme.orange)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Profile")
+                    Text(L10n.Home.profileTitle)
                         .font(.headline)
                 }
 
@@ -30,8 +30,8 @@ struct UserProfileCard: View {
             Divider().opacity(0.6)
 
             VStack(alignment: .leading, spacing: 8) {
-                infoRow(label: "First name", value: firstName)
-                infoRow(label: "Last name", value: lastName)
+                infoRow(label: L10n.Home.firstName, value: firstName)
+                infoRow(label: L10n.Home.lastName, value: lastName)
             }
         }
         .padding(16)
@@ -47,9 +47,9 @@ struct UserProfileCard: View {
     }
 
     @ViewBuilder
-    private func infoRow(label: String, value: String) -> some View {
+    private func infoRow(label: LocalizedStringKey, value: String) -> some View {
         HStack {
-            Text("\(label):")
+            Text(label)
                 .foregroundStyle(.secondary)
             Spacer()
             Text(value.isEmpty ? "—" : value)

@@ -13,19 +13,19 @@ extension View {
         onConfirmDelete: @escaping (ActivitySession) -> Void
     ) -> some View {
         alert(
-            "Delete activity?",
+            L10n.Activities.DeleteAlert.title,
             isPresented: Binding(
                 get: { candidate.wrappedValue != nil },
                 set: { if !$0 { candidate.wrappedValue = nil } }
             )
         ) {
-            Button("Delete", role: .destructive) {
+            Button(L10n.Common.delete, role: .destructive) {
                 if let session = candidate.wrappedValue {
                     onConfirmDelete(session)
                 }
                 candidate.wrappedValue = nil
             }
-            Button("Cancel", role: .cancel) {
+            Button(L10n.Common.cancel, role: .cancel) {
                 candidate.wrappedValue = nil
             }
         } message: {

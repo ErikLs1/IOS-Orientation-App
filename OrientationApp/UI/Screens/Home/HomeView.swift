@@ -25,7 +25,7 @@ struct HomeView: View {
                 )
             )
 
-            Button("Logout") { authenticationManager.logout() }
+            Button(L10n.Home.logoutButton) { authenticationManager.logout() }
                 .buttonStyle(.borderedProminent)
                 .tint(Theme.orange)
 

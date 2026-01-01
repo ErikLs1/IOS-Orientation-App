@@ -16,21 +16,21 @@ enum SyncState: String, Hashable {
     case synced
     case failed
     
-    var title: String {
+    var title: LocalizedStringKey {
         switch self {
-        case .notSynced: return "Not synced"
-        case .syncing: return "Syncing"
-        case .synced: return "Synced"
-        case .failed: return "Failed"
+        case .notSynced: return L10n.Activities.SyncState.notSynced
+        case .syncing: return L10n.Activities.SyncState.syncing
+        case .synced: return L10n.Activities.SyncState.synced
+        case .failed: return L10n.Activities.SyncState.failed
         }
     }
 
     var systemImage: String {
         switch self {
-        case .notSynced: return "icloud.slash"
-        case .syncing: return "arrow.triangle.2.circlepath"
-        case .synced: return "checkmark.icloud"
-        case .failed: return "exclamationmark.icloud"
+        case .notSynced: return Icons.Activities.SyncState.notSynced
+        case .syncing: return Icons.Activities.SyncState.syncing
+        case .synced: return Icons.Activities.SyncState.synced
+        case .failed: return Icons.Activities.SyncState.failed
         }
     }
 
@@ -100,7 +100,7 @@ struct ActivitiesView: View {
                     Button {
                         selectedSession = session
                     } label: {
-                        Image(systemName: "chevron.right")
+                        Image(systemName: Icons.Navigation.chevronRight)
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(.secondary)
                             .frame(width: 32, height: 32)
@@ -110,7 +110,7 @@ struct ActivitiesView: View {
                 }
             }
         }
-        .navigationTitle("Activities")
+        .navigationTitle(L10n.Activities.title)
         
         .navigationDestination(item: $selectedSession) { session in
             ActivityHistoryMapView(session: session)

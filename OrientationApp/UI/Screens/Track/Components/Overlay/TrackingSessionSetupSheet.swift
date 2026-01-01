@@ -61,9 +61,6 @@ struct SessionSetupSheet: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("New Session")
                         .font(.title3.weight(.semibold))
-                    Text("Name it and choose an activity.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
                 }
                 Spacer()
             }

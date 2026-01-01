@@ -16,31 +16,18 @@ struct AppTabsView: View {
     var body: some View {
         TabView {
             NavigationStack { HomeView() }
-                .tabItem { Label("Home", systemImage: "house.fill") }
+                .tabItem { Label(L10n.Tabs.home, systemImage: Icons.Tabs.home) }
             
             NavigationStack { ActivitiesView() }
-                .tabItem { Label("Activities", systemImage: "list.bullet.rectangle") }
+                .tabItem { Label(L10n.Tabs.activities, systemImage: Icons.Tabs.activities) }
             
             NavigationStack { TrackView() }
-                .tabItem { Label("Track", systemImage: "location.fill.viewfinder") }
+                .tabItem { Label(L10n.Tabs.track, systemImage: Icons.Tabs.track) }
             
             NavigationStack { YouView() }
-                .tabItem { Label("You", systemImage: "person.fill") }
+                .tabItem { Label(L10n.Tabs.you, systemImage: Icons.Tabs.you) }
         }
         .tint(Theme.orange)
-    }
-}
-
-enum Theme {
-    static let orange = Color(hex: 0xFC4C02)
-}
-
-extension Color {
-    init(hex: UInt, alpha: Double = 1.0) {
-        let r = Double((hex >> 16) & 0xFF) / 255.0
-        let g = Double((hex >> 8) & 0xFF) / 255.0
-        let b = Double(hex & 0xFF) / 255.0
-        self.init(.sRGB, red: r, green: g, blue: b, opacity: alpha)
     }
 }
 

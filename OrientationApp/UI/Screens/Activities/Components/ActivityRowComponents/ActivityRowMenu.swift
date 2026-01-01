@@ -16,16 +16,38 @@ struct ActivityRowMenu: View {
     
     var body: some View {
         Menu {
-            Button("Edit", systemImage: "pencil", action: onEdit)
-            Button(syncState == .syncing ? "Syncing…" : "Sync",
-                   systemImage: "arrow.triangle.2.circlepath",
-                   action: onSync)
+            // EDIT BUTTON
+            Button(
+                L10n.Common.edit,
+                systemImage: Icons.Actions.edit,
+                action: onEdit
+            )
+            
+            // SYNC BUTTON
+            Button(
+                syncState == .syncing ? L10n.Activities.Menu.syncing : L10n.Activities.Menu.sync,
+                systemImage: Icons.Actions.sync,
+                action: onSync
+            )
             .disabled(syncState == .syncing)
-            Button("Export GPX", systemImage: "square.and.arrow.up", action: onExport)
+            
+            // EXPORT BUTTON
+            Button(
+                L10n.Activities.Menu.exportGpx,
+                systemImage: Icons.Actions.export,
+                action: onExport
+            )
+            
             Divider()
-            Button("Delete", systemImage: "trash", role: .destructive, action: onDelete)
+            
+            // DELETE BUTTON
+            Button(
+                L10n.Common.delete,
+                systemImage: Icons.Actions.delete,
+                role: .destructive, action: onDelete
+            )
         } label: {
-            Image(systemName: "ellipsis")
+            Image(systemName: Icons.Actions.more)
                 .font(.system(size: 18, weight: .semibold))
                 .frame(width: 36, height: 36)
                 .contentShape(Rectangle())

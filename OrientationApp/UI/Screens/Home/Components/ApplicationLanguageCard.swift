@@ -22,7 +22,6 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         }
     }
 
-    /// These must match your translations in the String Catalog
     var localeIdentifier: String {
         switch self {
         case .english: return "en"
@@ -57,7 +56,7 @@ struct LanguageCard: View {
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Language")
+                    Text(L10n.Home.languageTitle)
                         .font(.headline)
                 }
 
@@ -67,7 +66,7 @@ struct LanguageCard: View {
             Divider().opacity(0.6)
 
             HStack {
-                Text("Selected:")
+                Text(L10n.Home.selected)
                     .foregroundStyle(.secondary)
 
                 Spacer()
