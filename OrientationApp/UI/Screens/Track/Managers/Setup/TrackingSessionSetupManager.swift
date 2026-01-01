@@ -10,7 +10,6 @@ import Foundation
 import Combine
 
 final class TrackingSessionSetupManager: ObservableObject {
-    // UI STATE
     @Published var sessionName: String = ""
     @Published private(set) var sessionTypes: [GpsSessionType] = []
     @Published var selectedSessionTypeId: UUID? = nil

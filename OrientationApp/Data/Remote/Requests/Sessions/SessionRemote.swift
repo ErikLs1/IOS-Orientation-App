@@ -14,7 +14,7 @@ final class SessionRemote {
     
     func createSession(_ dto: CreateGpsSessionRequestDto) async throws -> GpsSessionDto {
         try await client.post(
-            ApiConstants.apiBasePath + "/GpsSessions",
+            ApiConstants.apiBasePath + ApiConstants.POST.Session.create,
             body: dto,
             auth: true
         )

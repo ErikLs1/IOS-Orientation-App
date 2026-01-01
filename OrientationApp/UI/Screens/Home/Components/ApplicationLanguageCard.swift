@@ -59,9 +59,6 @@ struct LanguageCard: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Language")
                         .font(.headline)
-                    Text("Choose app language (UI only)")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
                 }
 
                 Spacer()
@@ -75,14 +72,13 @@ struct LanguageCard: View {
 
                 Spacer()
 
-                // Menu dropdown (no flag when closed; only text)
                 Menu {
                     ForEach(AppLanguage.allCases) { lang in
                         Button {
                             withAnimation(.snappy) { selected = lang }
                         } label: {
                             HStack {
-                                Text("\(lang.flag)  \(lang.title)") // flag shown inside menu
+                                Text("\(lang.flag)  \(lang.title)")
                                 Spacer()
                                 if lang == selected {
                                     Image(systemName: "checkmark")
@@ -92,7 +88,7 @@ struct LanguageCard: View {
                     }
                 } label: {
                     HStack(spacing: 8) {
-                        Text(selected.title) // text only when closed
+                        Text(selected.title)
                             .font(.body.weight(.semibold))
                         Image(systemName: "chevron.up.chevron.down")
                             .font(.footnote.weight(.semibold))

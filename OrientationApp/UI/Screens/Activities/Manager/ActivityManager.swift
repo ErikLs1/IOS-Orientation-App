@@ -149,7 +149,6 @@ final class ActivityManager: ObservableObject {
                 throw APIError.requestFailed(message: "Session type missing (cannot create remote session)")
             }
             
-            // if remote id exists take it else sync
             let remoteId: UUID
             if let rid = localSession.remoteId {
                 remoteId = rid

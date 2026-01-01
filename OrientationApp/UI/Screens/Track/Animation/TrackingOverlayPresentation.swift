@@ -8,10 +8,7 @@
 import SwiftUI
 
 enum TrackingOverlayAnimation {
-    // tweak these freely without touching your views
     static let animation: Animation = .spring(response: 0.35, dampingFraction: 0.88)
-
-    /// “Bubble / glass card” style entrance
     static var bubble: AnyTransition {
         .asymmetric(
             insertion: .scale(scale: 0.88, anchor: .bottom).combined(with: .opacity),

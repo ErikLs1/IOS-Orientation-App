@@ -22,9 +22,6 @@ struct UserProfileCard: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Profile")
                         .font(.headline)
-                    Text("Your cached account details")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
                 }
 
                 Spacer()

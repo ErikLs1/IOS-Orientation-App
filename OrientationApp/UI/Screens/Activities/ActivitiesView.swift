@@ -44,7 +44,6 @@ enum SyncState: String, Hashable {
     }
 
     var textColor: Color {
-        // yellow needs darker text to be readable
         switch self {
         case .notSynced: return .black
         default: return .white
@@ -53,7 +52,6 @@ enum SyncState: String, Hashable {
     
 }
 
-// MARK: - Model + Mock data (UI-only)  ✅ keep for now, move later to Persistence/Domain
 struct ActivitySession: Identifiable, Hashable {
     let id: UUID
     var name: String

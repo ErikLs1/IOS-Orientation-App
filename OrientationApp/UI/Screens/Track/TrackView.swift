@@ -85,7 +85,6 @@ struct TrackView: View {
             userLocationManager.requestAlwaysPermission()
             userLocationManager.startLocationUpdates()
             
-            // When Live Activity button is tapped -> add a checkpoint (for now)
             trackingSessionManager.onMarkerRequestedFromLiveActivity = {
                 if let loc = userLocationManager.lastLocation {
                     trackingSessionManager.addCheckpoint(loc)

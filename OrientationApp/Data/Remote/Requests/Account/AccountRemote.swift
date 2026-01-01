@@ -15,7 +15,7 @@ final class AccountRemote {
     
     func login(email: String, password: String) async throws -> AuthResponseDto {
         try await client.post(
-            ApiConstants.apiBasePath + "/Account/Login", // TODO: USE CONSTANTS
+            ApiConstants.apiBasePath + ApiConstants.POST.Account.login,
             body: LoginRequestDto(
                 email: email,
                 password: password
@@ -26,7 +26,7 @@ final class AccountRemote {
     
     func register(email: String, password: String, firstName: String, lastName: String) async throws -> AuthResponseDto {
         try await client.post(
-            ApiConstants.apiBasePath + "/Account/Register", // TODO: USE CONSTANTS
+            ApiConstants.apiBasePath + ApiConstants.POST.Account.register,
             body: RegisterRequestDto(
                 email: email,
                 password: password,

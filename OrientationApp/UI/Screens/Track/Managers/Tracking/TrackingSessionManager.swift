@@ -162,7 +162,7 @@ final class TrackingSessionManager: ObservableObject {
     }
     
     func addCheckpoint(_ location: CLLocation) {
-        guard isTracking, let session = activeSession else { return } // todo: add helper
+        guard isTracking, let session = activeSession else { return }
         
         do {
             try locationRepository.addLocation(

@@ -31,7 +31,6 @@ final class AuthenticationManager: ObservableObject {
         let client = apiClient ?? APIClient(tokenStore: tokenStore)
         self.accountRemote = AccountRemote(client: client)
 
-        // RESTORE DATA ON COLD START
         restoreAuthState()
     }
     
@@ -61,7 +60,6 @@ final class AuthenticationManager: ObservableObject {
         ) == nil
     }
 
-    // ====== AUTH ACTIONS ======
     func login(
         email: String,
         password: String
@@ -126,8 +124,6 @@ final class AuthenticationManager: ObservableObject {
         self.lastName  = ""
     }
     
-    
-    // ====== AUTH HELPERS ======
     private func restoreAuthState() {
         isAuthenticated = (tokenStore.readToken() != nil)
         firstName = profileStorage.loadFirstName() ?? ""

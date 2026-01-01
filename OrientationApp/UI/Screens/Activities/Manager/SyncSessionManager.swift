@@ -90,7 +90,7 @@ final class SyncSessionManager {
         await MainActor.run {
             for loc in unsynced {
                 loc.isSynced = true
-                loc.remoteId = nil // cannot know per-location id from this endpoint
+                loc.remoteId = nil
             }
             try? context.save()
         }
