@@ -8,7 +8,6 @@
 import Foundation
 import Combine
 import ActivityKit
-import OSLog
 
 final class LiveActivityManager: ObservableObject {
     @Published private(set) var isRunning: Bool = false
@@ -19,7 +18,6 @@ final class LiveActivityManager: ObservableObject {
     }
     
     func restoreExistingActivity() {
-        AppLog.liveActivity.info("restoreExistingActivity() called")
         if let existing = Activity<TrackingInfoAttributes>.activities.first {
             currentActivity = existing
             isRunning = true
@@ -30,7 +28,6 @@ final class LiveActivityManager: ObservableObject {
     }
     
     func startActivity(initialStartTime: Date = .now) {
-        AppLog.liveActivity.info("startActivity() called")
         let authInfo = ActivityAuthorizationInfo()
         
         guard authInfo.areActivitiesEnabled else { return }
@@ -54,17 +51,14 @@ final class LiveActivityManager: ObservableObject {
             currentActivity = activity
             isRunning = true
         } catch {
-            AppLog.liveActivity.error("Failed to start live activity: \(error.localizedDescription)")
         }
     }
     
     func updateActivity() async {
-       // TODO: IMPLEMENT LATER IF NEEDED
-        AppLog.liveActivity.info("updateActivity() called")
+       // TODO: IMPLEMENT LATER
     }
     
     func endActivity(dismissTimeInterval: Double? = nil) {
-        AppLog.liveActivity.info("endActivity() called")
         Task {
             guard let activity = currentActivity else { return }
             

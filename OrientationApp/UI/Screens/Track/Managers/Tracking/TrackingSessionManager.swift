@@ -10,7 +10,6 @@ import CoreLocation
 import CoreFoundation
 import SwiftData
 import Combine
-import OSLog
 
 // TODO: LATER IMPLEMENT DELETING THE WAYPOINT
 @MainActor
@@ -76,7 +75,6 @@ final class TrackingSessionManager: ObservableObject {
                 .filter { $0.type?.id == LocationTypeIds.wp }
                 .map { $0.clLocation }
         } catch {
-            AppLog.tracking.error("restoreFromDatabase failed")
         }
     }
     
@@ -107,7 +105,6 @@ final class TrackingSessionManager: ObservableObject {
             startDate = session.recordedAt
             startTimer()
             
-            // ✅ best-effort remote creation (don’t block local tracking)
               Task {
                   do {
                       _ = try await self.syncService.syncRemoteSession(
@@ -116,12 +113,9 @@ final class TrackingSessionManager: ObservableObject {
                           context: self.context
                       )
                   } catch {
-                      // offline / not logged in → fine, you’ll create remote later on manual Sync
-                      AppLog.tracking.error("Remote session create failed: \(error.localizedDescription)")
                   }
               }
         } catch {
-            AppLog.tracking.error("startSession failed: \(error.localizedDescription)")
         }
         startTimer()
     }
@@ -134,16 +128,13 @@ final class TrackingSessionManager: ObservableObject {
         
         do {
             try sessionRepository.finishSession(session)
-            AppLog.tracking.info("Session finished successfully")
         } catch {
-            AppLog.tracking.error("Failed to finish sesssion")
         }
         
         resetUIState()
     }
     
     private func resetUIState() {
-        AppLog.tracking.info("resetSession() called")
         isTracking = false
         sessionId = nil
         sessionName = "New Session"
@@ -166,9 +157,7 @@ final class TrackingSessionManager: ObservableObject {
                 location: location
             )
             track.append(location)
-            AppLog.tracking.info("Location `LOC` added successfully")
         } catch {
-            AppLog.tracking.error("Failed to add location")
         }
     }
     
@@ -182,9 +171,7 @@ final class TrackingSessionManager: ObservableObject {
                 location: location
             )
             checkpoints.append(location)
-            AppLog.tracking.info("Location `CP` added successfully")
         } catch {
-            AppLog.tracking.error("Failed to add location")
         }
     }
     
@@ -198,14 +185,11 @@ final class TrackingSessionManager: ObservableObject {
                 location: location
             )
             waypoints.append(location)
-            AppLog.tracking.info("Location `WP` added successfully")
         } catch {
-            AppLog.tracking.error("Failed to add location")
         }
     }
     
     func removeAllWaypoints() {
-        AppLog.tracking.info("removeAllWaypoints()")
         waypoints.removeAll()
     }
     
@@ -219,7 +203,6 @@ final class TrackingSessionManager: ObservableObject {
             self.elapsed = Date().timeIntervalSince(startDate)
         }
         if let timer { RunLoop.main.add(timer, forMode: .common) }
-        AppLog.tracking.debug("timer started")
     }
     
     private func stopTimer(reset: Bool) {
@@ -229,7 +212,6 @@ final class TrackingSessionManager: ObservableObject {
             startDate = nil
             elapsed = 0
         }
-        AppLog.tracking.debug("timer stopped reset=\(reset)")
     }
     
     // TODO: MORE TO LIVE ACTIVITY? AND SIMPLY CALL START ACTIVITY?
@@ -251,7 +233,6 @@ final class TrackingSessionManager: ObservableObject {
             nil,
             .deliverImmediately
         )
-        AppLog.tracking.info("startListeningForLiveActivityMarkerIntent() called")
     }
     
     func stopListeningForLiveActivityMarkerIntent() {
@@ -259,7 +240,6 @@ final class TrackingSessionManager: ObservableObject {
             CFNotificationCenterGetDarwinNotifyCenter(),
             Unmanaged.passUnretained(self).toOpaque()
         )
-        AppLog.tracking.info("stopListeningForLiveActivityMarkerIntent() called")
     }
 }
 

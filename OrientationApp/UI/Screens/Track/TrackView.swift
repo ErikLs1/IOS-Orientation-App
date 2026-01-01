@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import OSLog
 import MapKit
 import SwiftData
 
@@ -91,7 +90,6 @@ struct TrackView: View {
                 if let loc = userLocationManager.lastLocation {
                     trackingSessionManager.addCheckpoint(loc)
                 } else {
-                    AppLog.tracking.info("marker intent ignored -> no location yet")
                 }
             }
 

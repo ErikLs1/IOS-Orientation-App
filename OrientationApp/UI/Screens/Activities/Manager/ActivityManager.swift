@@ -9,7 +9,6 @@ import Foundation
 import CoreLocation
 import MapKit
 import Combine
-import OSLog
 import SwiftData
 
 final class ActivityManager: ObservableObject {
@@ -34,7 +33,6 @@ final class ActivityManager: ObservableObject {
     // MARK: - Loading
     
     func loadSessions(using context: ModelContext) {
-        AppLog.activity.info("loadSessions() called")
         ensureRepositoriesLoaded(using: context)
         
         guard let sessionRepository, let locationRepository else { return }
@@ -50,10 +48,8 @@ final class ActivityManager: ObservableObject {
             }
             
             self.sessions = mapped
-            AppLog.activity.info("Session loaded successfully")
         } catch {
             lastErrorMessage = "Failed to load session"
-            AppLog.activity.error("Failed to load sessions")
         }
     }
     
@@ -107,10 +103,8 @@ final class ActivityManager: ObservableObject {
             if let idx = sessions.firstIndex(where: { $0.id == id }) {
                 sessions[idx].name = cleaned
             }
-            AppLog.activity.info("Session renamed successfully")
         } catch {
             lastErrorMessage = error.localizedDescription
-            AppLog.activity.error("Failed to rename session")
         }
     }
     
@@ -125,16 +119,13 @@ final class ActivityManager: ObservableObject {
             try context.save()
 
             sessions.removeAll { $0.id == id }
-            AppLog.activity.info("Loaded session successfully")
         } catch {
             lastErrorMessage = error.localizedDescription
-            AppLog.activity.error("Failed to delete session")
         }
     }
     
     func exportGpx(id: UUID) -> URL? {
         guard let session = sessions.first(where: { $0.id == id }) else { return nil }
-        AppLog.activity.info("exportGpx id=\(id.uuidString) name=\(session.name)")
         
         return GPXExporter.writeTempGpx(for: session)
     }
