@@ -94,7 +94,7 @@ struct AuthField: View {
 }
 
 struct AuthPrimaryButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let isLoading: Bool
     let action: () -> Void
 

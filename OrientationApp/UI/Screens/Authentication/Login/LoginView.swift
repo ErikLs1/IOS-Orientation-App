@@ -29,19 +29,19 @@ struct LoginView: View {
                 VStack(spacing: 18) {
                     // HEADER
                     VStack(spacing: 10) {
-                        Image(systemName: "location.fill.viewfinder")
+                        Image(systemName: Icons.Auth.headerLogin)
                             .font(.system(size: 40, weight: .semibold))
                             .foregroundStyle(Theme.orange)
                         
-                        Text("Welcome back")
+                        Text(L10n.Auth.Login.welcomeBackHeading)
                             .font(.largeTitle.bold())
                     }
                     
                     // FORM
                     AuthCard {
                         AuthField(
-                            title: "auth.field.email",
-                            systemImage: "envelope.fill",
+                            title: L10n.Auth.Field.email,
+                            systemImage: Icons.Auth.email,
                             text: $email,
                             keyboardType: .emailAddress,
                             textContentType: .username,
@@ -51,8 +51,8 @@ struct LoginView: View {
                         .focused($focused, equals: .email)
                         
                         AuthPasswordField(
-                            title: "Password",
-                            systemImage: "lock.fill",
+                            title: L10n.Auth.Field.password,
+                            systemImage: Icons.Auth.password,
                             text: $password,
                             textContentType: .password,
                             submitLabel: .go,
@@ -60,7 +60,7 @@ struct LoginView: View {
                         )
                         .focused($focused, equals: .password)
                         
-                        AuthPrimaryButton(title: "Sign In", isLoading: isLoading) {
+                        AuthPrimaryButton(title: L10n.Auth.Login.signInButton, isLoading: isLoading) {
                             Task { await performLogin() }
                         }
                         .disabled(!canSubmit)
@@ -69,7 +69,7 @@ struct LoginView: View {
                         Button {
                             router.navigate(to: .register)
                         } label: {
-                            Text("**Create account**")
+                            Text(L10n.Auth.Login.createAccountLink)
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }

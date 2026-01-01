@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct AuthPasswordField: View {
-    let title: String
+    let title: LocalizedStringKey
     let systemImage: String
 
     @Binding var text: String
@@ -42,7 +42,7 @@ struct AuthPasswordField: View {
             Button {
                 isRevealed.toggle()
             } label: {
-                Image(systemName: isRevealed ? "eye.slash" : "eye")
+                Image(systemName: isRevealed ? Icons.Auth.eyeSlash : Icons.Auth.eye)
                     .foregroundStyle(.secondary)
             }
             .buttonStyle(.plain)

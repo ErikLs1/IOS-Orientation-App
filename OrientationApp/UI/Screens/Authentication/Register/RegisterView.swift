@@ -24,32 +24,32 @@ struct RegisterView: View {
                 VStack(spacing: 18) {
                     // REGISTER HEADER
                     VStack(spacing: 10) {
-                        Image(systemName: "person.crop.circle.badge.plus")
+                        Image(systemName: Icons.Auth.headerRegister)
                             .font(.system(size: 40, weight: .semibold))
                             .foregroundStyle(Theme.orange)
                         
-                        Text("Create account")
+                        Text(L10n.Auth.Register.createAccountTitle)
                             .font(.largeTitle.bold())
                     }
                     
                     // FORM
                     AuthCard {
                         AuthField(
-                            title: "First name",
-                            systemImage: "person.fill",
+                            title: L10n.Auth.Field.firstName,
+                            systemImage: Icons.Auth.person,
                             text: $firstName,
                             submitLabel: .next
                         )
                         AuthField(
-                            title: "Last name",
-                            systemImage: "person.fill",
+                            title: L10n.Auth.Field.lastName,
+                            systemImage: Icons.Auth.person,
                             text: $lastName,
                             submitLabel: .next
                         )
                         
                         AuthField(
-                            title: "Email",
-                            systemImage: "envelope.fill",
+                            title: L10n.Auth.Field.email,
+                            systemImage: Icons.Auth.email,
                             text: $email,
                             keyboardType: .emailAddress,
                             textContentType: .username,
@@ -57,23 +57,23 @@ struct RegisterView: View {
                         )
                         
                         AuthPasswordField(
-                            title: "Password",
-                            systemImage: "lock.fill",
+                            title: L10n.Auth.Field.password,
+                            systemImage: Icons.Auth.password,
                             text: $password,
                             textContentType: .newPassword,
                             submitLabel: .next
                         )
                         
                         AuthPasswordField(
-                            title: "Confirm password",
-                            systemImage: "lock.fill",
+                            title: L10n.Auth.Field.confirmPaswword,
+                            systemImage: Icons.Auth.password,
                             text: $confirmPassword,
                             textContentType: .newPassword,
                             submitLabel: .go,
                             onSubmit: { Task { await performLogin() } }
                         )
                         
-                        AuthPrimaryButton(title: "Create Account", isLoading: isLoading) {
+                        AuthPrimaryButton(title: L10n.Auth.Register.createAccountButton, isLoading: isLoading) {
                             Task { await performLogin() }
                         }
                         .disabled(!canSubmit)
@@ -82,7 +82,7 @@ struct RegisterView: View {
                         Button {
                             router.back()
                         } label: {
-                            Text("**Sign in**")
+                            Text(L10n.Auth.Register.signInLink)
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
@@ -102,7 +102,7 @@ struct RegisterView: View {
                 Button {
                     router.back()
                 } label: {
-                    Image(systemName: "chevron.left")
+                    Image(systemName: Icons.Auth.back)
                         .font(.system(size: 16, weight: .semibold))
                 }
             }
