@@ -25,7 +25,6 @@ final class LanguageManager: ObservableObject {
         self.language = AppLanguage(rawValue: raw ?? "") ?? .english
     }
 
-    /// SwiftUI will use this to resolve LocalizedStringKey / String Catalog strings
     var locale: Locale {
         Locale(identifier: language.localeIdentifier)
     }

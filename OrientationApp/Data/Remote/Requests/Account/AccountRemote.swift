@@ -5,7 +5,6 @@
 //  Created by Erik Lihhats on 21.12.2025.
 //
 
-// TODO: MAYBE CACHE FIRST AND LAST NAME
 final class AccountRemote {
     private let client: APIClient
     
