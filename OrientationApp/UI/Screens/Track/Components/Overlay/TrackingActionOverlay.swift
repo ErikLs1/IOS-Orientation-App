@@ -26,7 +26,7 @@ struct TrackingActionOverlay: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer()
-                Text(formattedDuration(elapsed))
+                Text(DurationUtils.formatDurationHMS(elapsed))
                     .font(.system(.headline, design: .monospaced))
             }
             .padding(.horizontal, 4)
@@ -74,15 +74,6 @@ struct TrackingActionOverlay: View {
         } message: {
             Text("Are you sure you want to finish the session?")
         }
-    }
-    
-    // TODO: LATER MOVE TO UTILS
-    private func formattedDuration(_ seconds: TimeInterval) -> String {
-        let total = max(0, Int(seconds.rounded(.down)))
-        let h = total / 3600
-        let m = (total % 3600) / 60
-        let s = total % 60
-        return String(format: "%02d:%02d:%02d", h, m, s)
     }
 }
 

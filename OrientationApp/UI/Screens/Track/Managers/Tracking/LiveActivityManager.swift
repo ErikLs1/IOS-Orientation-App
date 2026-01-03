@@ -32,7 +32,6 @@ final class LiveActivityManager: ObservableObject {
         
         guard authInfo.areActivitiesEnabled else { return }
         
-        // Prevent starting twice
         if let existing = Activity<TrackingInfoAttributes>.activities.first {
             currentActivity = existing
             isRunning = true

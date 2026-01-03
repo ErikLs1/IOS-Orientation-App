@@ -71,12 +71,10 @@ struct TrackView: View {
                     showSessionSetup = false
                     trackingSessionManager.startSession(name: name, sessionTypeId: sessionTypeId)
                     
-                    // seed first point if you already have location
                     if let loc = userLocationManager.lastLocation {
                         trackingSessionManager.addLocationPoint(loc)
                     }
                     
-                    // Start live activity
                     liveActivityManager.startActivity(initialStartTime: .now)
                 }
             )

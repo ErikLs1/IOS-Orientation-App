@@ -55,8 +55,6 @@ final class GPXExportManager {
             #"<wpt lat="\#(c.latitude)" lon="\#(c.longitude)"><name>\#(name)</name><time>\#(dateFormatter.string(from: t))</time></wpt>"#
         }
 
-        // NOTE: We don't currently store timestamps per point in `ActivitySession`.
-        // For now we approximate point times to keep GPX valid.
         let trk = session.track.enumerated().map { idx, c in
             trkpt(c, start.addingTimeInterval(TimeInterval(idx * 5)))
         }.joined(separator: "\n")
