@@ -7,7 +7,6 @@
 
 import SwiftData
 import Foundation
-import OSLog
 
 enum SwiftDataContext {
     static let container: ModelContainer = {
@@ -24,15 +23,7 @@ enum SwiftDataContext {
     }()
     
     static func seedIfNeeded() {
-        let context = container.mainContext
-        do {
-            try GpsLocationTypeDataSeed.seedData(context: context)
-            try GpsSessionTypeDataSeed.seedData(context: context)
-            try context.save()
-        } catch {
-            print("SwiftData seed failed:", error)
-        }
+        DataSeeder.baseDataSeeder.seed(in: container.mainContext)
     }
-    
 }
 

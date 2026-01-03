@@ -4,6 +4,7 @@
 //
 //  Created by Erik Lihhats on 21.12.2025.
 //
+
 import CoreLocation
 import Foundation
 
