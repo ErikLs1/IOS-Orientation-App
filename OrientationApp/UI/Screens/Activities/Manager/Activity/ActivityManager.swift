@@ -19,6 +19,7 @@ final class ActivityManager: ObservableObject {
     private var sessionRepository: IGpsSessionRepository?
     private var locationRepository: IGpsLocationRepository?
     private let syncSessionManager = SyncSessionManager()
+    private let gpxExportManager = GPXExportManager()
     
     // TODO: LATER USE INTERFACES
     private func ensureRepositoriesLoaded(using context: ModelContext) {
@@ -30,7 +31,6 @@ final class ActivityManager: ObservableObject {
         self.locationRepository = GpsLocationRepository(context: context, locationTypeRepository: typeRepo)
     }
     
-    // MARK: - Loading
     
     func loadSessions(using context: ModelContext) {
         ensureRepositoriesLoaded(using: context)
@@ -126,8 +126,13 @@ final class ActivityManager: ObservableObject {
     
     func exportGpx(id: UUID) -> URL? {
         guard let session = sessions.first(where: { $0.id == id }) else { return nil }
-        
-        return GPXExporter.writeTempGpx(for: session)
+
+        do {
+            return try gpxExportManager.writeTempGpx(for: session)
+        } catch {
+            lastErrorMessage = error.localizedDescription
+            return nil
+        }
     }
     
     func syncSession(id: UUID) async{
@@ -162,7 +167,7 @@ final class ActivityManager: ObservableObject {
             
             let locs = try locationRepository.getSessionLocations(for: localSession)
             
-            _ = try await syncSessionManager.synRemoteLocations(
+            _ = try await syncSessionManager.syncRemoteLocations(
                 sessionRemoteId: remoteId,
                 localLocations: locs,
                 context: context

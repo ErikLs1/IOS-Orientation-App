@@ -54,7 +54,7 @@ final class SyncSessionManager {
         return created.id
     }
     
-    func synRemoteLocations(
+    func syncRemoteLocations(
         sessionRemoteId: UUID,
         localLocations: [GpsLocation],
         context: ModelContext
