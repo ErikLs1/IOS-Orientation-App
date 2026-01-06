@@ -21,6 +21,16 @@ struct ActivitySession: Identifiable, Hashable {
     
     var syncState: SyncState = .notSynced
     
-    static func == (lhs: ActivitySession, rhs: ActivitySession) -> Bool { lhs.id == rhs.id }
-    func hash(into hasher: inout Hasher) { hasher.combine(id) }
+    static func == (lhs: ActivitySession, rhs: ActivitySession) -> Bool {
+        lhs.id == rhs.id &&
+        lhs.name == rhs.name &&
+        lhs.recordedAt == rhs.recordedAt &&
+        lhs.distanceMeters == rhs.distanceMeters &&
+        lhs.duration == rhs.duration &&
+        lhs.syncState == rhs.syncState
+    }
+    
+        func hash(into hasher: inout Hasher) {
+        hasher.combine(id)
+    }
 }

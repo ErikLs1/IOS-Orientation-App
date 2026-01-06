@@ -11,6 +11,7 @@ import MapKit
 import Combine
 import SwiftData
 
+@MainActor
 final class ActivityManager: ObservableObject {
     @Published private(set) var sessions: [ActivitySession] = [] 
     @Published var lastErrorMessage: String?
