@@ -7,7 +7,6 @@
 
 import Foundation
 
-// TODO: LATER DEVIDE INTO SEPRATE FUNCTIONS (FUNCTION PER INPUT)
 enum AuthenticationValidators {
     static func normalizeEmail(_ email: String) -> String {
         email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()

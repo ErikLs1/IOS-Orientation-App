@@ -8,7 +8,6 @@
 import SwiftUI
 import SwiftData
 
-// TODO: REFACTOR LATE, CACHE ANSWER TO DECRREASE REQUEST NUMEBR
 enum ActivityType: String, CaseIterable, Identifiable {
     case orienteering
     case running
@@ -21,20 +20,20 @@ enum ActivityType: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .orienteering: return "Orienteering"
-        case .running:      return "Running"
-        case .walking:      return "Walking"
-        case .cycling:      return "Cycling"
-        case .hiking:       return "Hiking"
+        case .running: return "Running"
+        case .walking: return "Walking"
+        case .cycling: return "Cycling"
+        case .hiking: return "Hiking"
         }
     }
     
     var icon: String {
         switch self {
         case .orienteering: return "map"
-        case .running:      return "figure.run"
-        case .walking:      return "figure.walk"
-        case .cycling:      return "bicycle"
-        case .hiking:       return "figure.hiking"
+        case .running: return "figure.run"
+        case .walking: return "figure.walk"
+        case .cycling: return "bicycle"
+        case .hiking: return "figure.hiking"
         }
     }
 }

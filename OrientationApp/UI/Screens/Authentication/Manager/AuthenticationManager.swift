@@ -9,7 +9,6 @@ enum AppTab: Hashable {
     case you
 }
 
-// TODO: LATER SEPARATE AUTHENTICATION MANAGER
 final class AuthenticationManager: ObservableObject {
     @Published private(set) var isAuthenticated: Bool = false
     @Published private(set) var firstName: String = ""

@@ -61,7 +61,7 @@ struct TrackingActionOverlay: View {
         .padding(.bottom, 12)
         .background(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(.ultraThinMaterial) // “glass”
+                .fill(.ultraThinMaterial)
                 .overlay(
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
                         .stroke(.white.opacity(0.20), lineWidth: 1)

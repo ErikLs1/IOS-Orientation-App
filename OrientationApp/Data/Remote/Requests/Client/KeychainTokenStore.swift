@@ -8,7 +8,6 @@
 import Foundation
 import Security
 
-// TODO: LATER EXPLORE IN DETAILS
 final class KeychainTokenStore: ITokenStore {
     private let service: String
     private let account: String

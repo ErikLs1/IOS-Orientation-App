@@ -17,7 +17,6 @@ final class GpsSessionRepository: IGpsSessionRepository {
         self.context = context
     }
     
-    // TODO: LATER USE REMOTE ID. Add check that only one active session can exists
     func createSession(name: String, details: String?, sessionType: GpsSessionType?) throws -> GpsSession {
         if let activeSession = try getActiveSession() {
             throw RepositoryError.notFound("Active session already exists")
